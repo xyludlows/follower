@@ -7,6 +7,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -19,8 +20,10 @@ ROOT = Path(__file__).resolve().parents[1]
 WATCHLIST = ROOT / "watchlist_ultramarinus_seed.xlsx"
 OUT_DIR = ROOT / "outputs" / "exa"
 EXA_ENDPOINT = "https://api.exa.ai/search"
+DOMAIN_CONFIG = ROOT / "domain_config.md"
 
-EXCLUDE_DOMAINS = [
+# Fallback excluded domains if config file is missing
+DEFAULT_EXCLUDE_DOMAINS = [
     "eastmoney.com",
     "quote.eastmoney.com",
     "finance.sina.com.cn",
@@ -31,6 +34,8 @@ EXCLUDE_DOMAINS = [
     "futunn.com",
     "laohu8.com",
 ]
+
+EXA_CATEGORIES = ["news", "company", "blog", "research_paper"]
 
 
 @dataclass
@@ -63,6 +68,28 @@ def load_dotenv(path: Path) -> None:
         value = value.strip().strip('"').strip("'")
         if key and key not in os.environ:
             os.environ[key] = value
+
+
+def load_domain_config(path: Path) -> tuple[list[str], list[str]]:
+    included: list[str] = []
+    excluded: list[str] = []
+    current = excluded
+    if not path.exists():
+        return included, DEFAULT_EXCLUDE_DOMAINS
+    section_map = {
+        "included domains": included,
+        "excluded domains": excluded,
+    }
+    for raw_line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            if line.lower().startswith("# included"):
+                current = included
+            elif line.lower().startswith("# excluded"):
+                current = excluded
+            continue
+        current.append(line)
+    return included, excluded
 
 
 def split_terms(value: object) -> list[str]:
@@ -128,38 +155,77 @@ def iso_utc(value: datetime) -> str:
     return value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
+def is_english_alias(term: str) -> bool:
+    if not term or len(term) < 4:
+        return False
+    if not term.isascii():
+        return False
+    # Reject if contains CJK characters
+    if re.search(r"[一-鿿　-〿]", term):
+        return False
+    return True
+
+
+def pick_english_alias(aliases: list[str]) -> str | None:
+    candidates = [a for a in aliases if is_english_alias(a)]
+    if not candidates:
+        return None
+    # Prefer longer aliases (e.g., "Montage Technology" over "Montage")
+    return max(candidates, key=len)
+
+
 def build_query(item: WatchItem, start: datetime, end: datetime) -> str:
     if item.semantic_focus:
         focus = item.semantic_focus
     else:
         parts = item.product_terms[:4] + item.variables[:4] + item.event_terms[:3] + item.customer_terms[:3]
         focus = "、".join(parts)
-    date_hint = f"{start.strftime('%Y-%m-%d')} 至 {end.strftime('%Y-%m-%d')}"
+    date_hint = f"{start.strftime('%Y-%m-%d')} to {end.strftime('%Y-%m-%d')}"
+    en_alias = pick_english_alias(item.aliases)
+    if en_alias:
+        return (
+            f"Recent news and industry updates about {en_alias} from {date_hint}. "
+            f"Focus on: {focus}. "
+            "Exclude stock price pages, forums, and generic market commentary without new facts."
+        )
     return (
-        f"寻找{date_hint}期间与{item.name}相关的新增公开新闻、公告或产业信息。"
+        f"寻找{start.strftime('%Y-%m-%d')} 至 {end.strftime('%Y-%m-%d')}期间与{item.name}相关的新增公开新闻、公告或产业信息。"
         f"重点关注：{focus}。"
         "排除股票行情页、历史价格页、个股资料页、论坛讨论和无新增事实的普通行情页面。"
     )
 
 
-def exa_search(query: str, start: datetime, end: datetime, num_results: int, category: str) -> dict[str, Any]:
+def exa_search(
+    query: str,
+    start: datetime,
+    end: datetime,
+    num_results: int,
+    category: str,
+    include_domains: list[str],
+    exclude_domains: list[str],
+) -> dict[str, Any]:
     api_key = os.environ.get("EXA_API_KEY")
     if not api_key:
         raise RuntimeError("EXA_API_KEY is not set")
-    payload = {
+    payload: dict[str, Any] = {
         "query": query,
-        "type": "auto",
+        "type": "neural",
         "numResults": num_results,
-        "startPublishedDate": iso_utc(start),
-        "endPublishedDate": iso_utc(end),
-        "excludeDomains": EXCLUDE_DOMAINS,
         "contents": {
             "highlights": True,
             "maxAgeHours": 24,
         },
     }
+    # company category does not support date filters
+    if category != "company":
+        payload["startPublishedDate"] = iso_utc(start)
+        payload["endPublishedDate"] = iso_utc(end)
     if category:
         payload["category"] = category
+    if include_domains:
+        payload["includeDomains"] = include_domains
+    if exclude_domains:
+        payload["excludeDomains"] = exclude_domains
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     request = urllib.request.Request(
         EXA_ENDPOINT,
@@ -252,6 +318,42 @@ def result_to_row(item: WatchItem, result: dict[str, Any], query: str) -> dict[s
     }
 
 
+def run_exa_categories(
+    item: WatchItem,
+    query: str,
+    start: datetime,
+    end: datetime,
+    num_results: int,
+    include_domains: list[str],
+    exclude_domains: list[str],
+) -> list[dict[str, Any]]:
+    all_results: list[dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        futures = {
+            executor.submit(
+                exa_search,
+                query,
+                start,
+                end,
+                num_results,
+                cat,
+                include_domains,
+                exclude_domains,
+            ): cat
+            for cat in EXA_CATEGORIES
+        }
+        for future in as_completed(futures):
+            category = futures[future]
+            try:
+                data = future.result()
+                for result in data.get("results", []):
+                    result["_exa_category"] = category
+                    all_results.append(result)
+            except Exception as exc:
+                print(f"exa_category_error item={item.name} category={category} error={exc}")
+    return all_results
+
+
 def read_existing_rows(path: Path) -> list[dict[str, object]]:
     if not path.exists():
         return []
@@ -301,13 +403,18 @@ def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
             writer.writerow({field: row.get(field, "") for field in fields})
 
 
+def default_lookback_days() -> int:
+    weekday = datetime.now().weekday()
+    return 3 if weekday == 0 else 1
+
+
 def main() -> int:
     load_dotenv(ROOT / ".env")
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-items", type=int, default=0)
     parser.add_argument("--results-per-item", type=int, default=5)
-    parser.add_argument("--lookback-days", type=int, default=1)
-    parser.add_argument("--category", default="news")
+    parser.add_argument("--lookback-days", type=int, default=0)
+    parser.add_argument("--category", default="")
     parser.add_argument("--sleep", type=float, default=0.2)
     parser.add_argument("--fresh", action="store_true")
     args = parser.parse_args()
@@ -316,12 +423,15 @@ def main() -> int:
         print("EXA_API_KEY is not set; add it to .env before running Exa recall.")
         return 2
 
+    lookback_days = args.lookback_days if args.lookback_days else default_lookback_days()
+    include_domains, exclude_domains = load_domain_config(DOMAIN_CONFIG)
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out = OUT_DIR / "exa_candidates_with_content.csv"
     rows = [] if args.fresh else read_existing_rows(out)
     completed = {str(row.get("search_query") or "") for row in rows if row.get("search_query")}
     now = datetime.now(timezone.utc)
-    start = now - timedelta(days=args.lookback_days)
+    start = now - timedelta(days=lookback_days)
     items = [item for item in load_watchlist(WATCHLIST) if item.enabled]
     if args.max_items:
         items = items[: args.max_items]
@@ -336,8 +446,16 @@ def main() -> int:
             continue
         searches += 1
         try:
-            data = exa_search(query, start, now, args.results_per_item, args.category)
-            for result in data.get("results", []):
+            results = run_exa_categories(
+                item,
+                query,
+                start,
+                now,
+                args.results_per_item,
+                include_domains,
+                exclude_domains,
+            )
+            for result in results:
                 rows.append(result_to_row(item, result, query))
             completed.add(query)
             rows = dedupe_rows(rows)

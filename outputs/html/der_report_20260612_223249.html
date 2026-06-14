@@ -1,0 +1,2619 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DER Daily Edge Radar</title>
+  <style>
+    :root {
+      --bg: #f6f7f8;
+      --panel: #ffffff;
+      --text: #111827;
+      --muted: #667085;
+      --line: #d9dee5;
+      --p0: #b42318;
+      --p0-bg: #fff3f1;
+      --p1: #175cd3;
+      --p1-bg: #eff6ff;
+      --filter: #475467;
+      --filter-bg: #f2f4f7;
+      --green: #067647;
+      --amber: #b54708;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 24px 48px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-end;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 { margin: 0; font-size: 28px; letter-spacing: 0; }
+    .subtitle { color: var(--muted); margin-top: 6px; font-size: 14px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(86px, 1fr)); gap: 10px; min-width: 420px; }
+    .metric { background: var(--panel); border: 1px solid var(--line); padding: 12px 14px; border-radius: 8px; }
+    .metric-label { color: var(--muted); font-size: 12px; }
+    .metric-value { font-size: 24px; font-weight: 700; margin-top: 2px; }
+    .metric-p0 .metric-value { color: var(--p0); }
+    .metric-p1 .metric-value { color: var(--p1); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+    .section { display: block; }
+    .section h2, .section summary {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 750;
+      cursor: default;
+    }
+    .section summary { cursor: pointer; }
+    .section h2 span, .section summary span { color: var(--muted); font-weight: 600; margin-left: 6px; }
+    .section-body { display: grid; gap: 14px; }
+    .item {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left-width: 5px;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .item-p0 { border-left-color: var(--p0); }
+    .item-p1 { border-left-color: var(--p1); }
+    .item-filter { border-left-color: #98a2b3; }
+    .item-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+    .item-title { font-size: 17px; font-weight: 750; }
+    .priority {
+      min-width: 58px;
+      text-align: center;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-weight: 800;
+      background: var(--filter-bg);
+      color: var(--filter);
+    }
+    .item-p0 .priority { background: var(--p0-bg); color: var(--p0); }
+    .item-p1 .priority { background: var(--p1-bg); color: var(--p1); }
+    .item-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px; border-radius: 999px; background: #f2f4f7; color: #344054; font-size: 12px; }
+    .badge-positive, .badge-strong, .badge-high { background: #ecfdf3; color: var(--green); }
+    .badge-negative { background: #fff1f3; color: var(--p0); }
+    .badge-medium, .badge-mixed, .badge-verify { background: #fffaeb; color: var(--amber); }
+    .first-line { margin: 12px 0 0; color: #344054; font-size: 14px; }
+    .source-line { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; color: var(--muted); font-size: 13px; }
+    .source-line span { color: var(--muted); }
+    .source-line a { color: #175cd3; text-decoration: none; word-break: break-all; }
+    .source-line a:hover { text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .field {
+      border: 1px solid #eaecf0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fcfcfd;
+    }
+    .field-wide { grid-column: 1 / -1; }
+    .field-label { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+    .field-body { font-size: 14px; word-break: break-word; }
+    .source { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; color: #344054; }
+    .source summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+    .source p { margin: 8px 0 0; font-size: 13px; }
+    .empty { color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+    @media (max-width: 780px) {
+      .wrap { padding: 20px 14px 36px; }
+      .topbar { align-items: stretch; flex-direction: column; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; }
+      .grid { grid-template-columns: 1fr; }
+      .item-head { flex-direction: column; }
+      .priority { align-self: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div>
+        <h1>DER Daily Edge Radar</h1>
+        <div class="subtitle">generated_at: 2026-06-12 22:32:49 · source: ultramarinus txt short + Exa + watchlist + LLM</div>
+      </div>
+      <div class="metrics">
+        
+      <div class="metric ">
+        <div class="metric-label">Total</div>
+        <div class="metric-value">40</div>
+      </div>
+    
+        
+      <div class="metric metric-p0">
+        <div class="metric-label">P0</div>
+        <div class="metric-value">4</div>
+      </div>
+    
+        
+      <div class="metric metric-p1">
+        <div class="metric-label">P1</div>
+        <div class="metric-value">18</div>
+      </div>
+    
+        
+      <div class="metric ">
+        <div class="metric-label">FILTER</div>
+        <div class="metric-value">18</div>
+      </div>
+    
+      </div>
+    </header>
+    <div class="layout">
+      
+      <section class="section">
+        <h2>P0 <span>4</span></h2>
+        <div class="section-body">
+      <article class="item item-p0">
+        <header class="item-head">
+          <div>
+            <div class="item-title">东材科技 / topic 173</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-strong">evidence: strong</span>
+              <span class="badge badge-0.95">confidence: 0.95</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-strong">match: strong</span>
+              <span class="badge badge-26">recall: 26</span>
+            </div>
+          </div>
+          <div class="priority">P0</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">【国联民生电子】再call东材，梳理几大预期差</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">此前认知集中在M8/M9树脂的国产替代及眉山产能释放，认为公司是AI服务器PCB升级的受益者，但对M9（BCB碳氢）的具体单价量级、Rubin Ultra的具体材料方案及眉山产线的产值贡献缺乏量化认知。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">1. 明确M9对应BCB碳氢树脂，单价高达300-1000万/吨，且东材为全球龙一及独供；2. 披露Rubin Ultra背板将采用PTFE/M9/M10混压方案，2027年为碳氢元年；3. 眉山新厂6月下旬落地，新增产能满产产值可达百亿；4. 胜宏Compute单月拉货量已接近Q1整季度。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">显著上修了对M9树脂的价值量认知（从普通高价到千万级单价）和眉山产能的产值贡献预期（百亿级），并明确了Rubin Ultra的材料路径，打破了市场对Q1业绩线性外推的保守预期。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">M9树脂单价; 眉山产能产值; Rubin Ultra订单份额; Q3-Q4盈利预期</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">东材科技（BCB碳氢树脂/PPO）-&gt; 胜宏科技/台系CCL -&gt; 英伟达Rubin/谷歌TPU V8 -&gt; 业绩阶梯式增长</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P0复核，重点核实BCB碳氢树脂的单价真实性及眉山产能6月下旬投产的确定性，重新测算24-26年盈利模型。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>【国联民生电子】再call东材，梳理几大预期差 领导好，东材为我们去年以来重点推荐的标的，我们前期重点汇报了公司半导体材料的突破，除ABF载板全新增长曲线，公司主业亦存在较大预期差，我们梳理汇报如下： 1️⃣卡位全球高速树脂龙一，最强通胀环节 树脂是直接定义CCL高速性能的核心材料，M7-M9分别对应PPO/OPE-ODV碳氢-BCB碳氢树脂升级，单价由50万/吨激增至300-1000万/吨，＃是最强通胀环节之一；过去PPO/OPE体系由沙比克等海外龙头主导，东材已打破海外垄断成为CLL龙头厂商核心供应商，当前供不应求； M9使用BCB碳氢体系，＃东材在碳氢领域为全球龙一，多个料号独供大客户；LPU采用M9+M8混压，4Q26落地，Rubin ultra 背板（ptfe/m9/m10)、compute(m9)、switch(m9)目前已进入打样阶段，＃27年为碳氢元年，东材卡位最强通胀赛道，过去市场未充分认知； 2️⃣眉山投产在即，业绩释放加速 公司Q1业绩高速增长，但仍严重受限于产能；眉山新厂6月下旬即将落地，新增5000吨PPO/OPE及3500吨碳氢产能，全部满产可新增百亿产值。 我们观察到当前Rubin CCL拉货爆发式增长，胜宏Compute单月拉货接近Q1整季度，2H26谷歌TPU V8起量，＃东材同时为PCB树脂及ABF树脂供应商，谷歌敞口大；下半年需求高增、产能瓶颈解决，当前市场对东材业绩仍按照Q1线性外推，＃实际Q3-Q4阶梯式增长； 3️⃣半导体材料突破，价值重估 公司进入ABF载板供应链，为BT树脂核心供应商；因为BT树脂过去被MGC和Resonac两家日系公司垄断，BT树脂是由双马、氰酸酯及其他化学原料合成，其制作难度极大，工艺壁垒非常高，尤其是在ABF载板领域里面应用，＃对于Tg值、耐热性及抗形变能力要求更高，东材为唯一实现海外算力大客户BT树脂突破的内资厂商，实际价格高于双马。 公司主业低估+半导体材料突破预期差大，安全边际好，成长空间大，持续推荐</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p0">
+        <header class="item-head">
+          <div>
+            <div class="item-title">国瓷材料 / topic 109</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-strong">evidence: strong</span>
+              <span class="badge badge-0.95">confidence: 0.95</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-strong">match: strong</span>
+              <span class="badge badge-34">recall: 34</span>
+            </div>
+          </div>
+          <div class="priority">P0</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">【天风电子】重点推荐#AI电源系统性机会：800V架构驱动功率+模拟+被动元件全面通胀，单瓦价值量翻倍</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">AI服务器及800V架构驱动高规格MLCC需求爆发，国瓷材料作为上游粉体龙头处于受益逻辑中。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">全球被动元器件进入全品类涨价周期（5%-30%），村田高端MLCC交期拉长至22-24周且库存五年低位；800V架构下被动元件单瓦价值量翻倍，单机柜价值量超2.5万美元。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">从“逻辑推演”转向“事实发生”：确认了全行业级别的涨价潮已至及极端交期拉长，且量化了800V架构带来的单瓦价值量翻倍及单机柜2.5万美元的增量空间，显著强化了盈利弹性预期。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">高端粉体价格; 高容MLCC粉体出货量; 毛利率水平</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">AI电源/800V架构 -&gt; 高端MLCC供需缺口 -&gt; 村田等头部厂商涨价/交期拉长 -&gt; 传导至上游高端陶瓷粉体（国瓷材料）量价齐升。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P0复核，重点调研国瓷材料近期高端粉体订单排产情况及是否有调价计划，关注其在台系及日系客户中的份额渗透进度。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>【天风电子】重点推荐#AI电源系统性机会：800V架构驱动功率+模拟+被动元件全面通胀，单瓦价值量翻倍 核心观点：AI电源器件已从&quot;周期底部&quot;迈入&quot;结构性景气上行&quot;。800V高压架构+单卡3kW/机柜1MW功率跃升，驱动功率器件（SiC/GaN）、模拟芯片（Drmos）、被动元件（MLCC/钽电容/电感等）三大品类量价齐升，单瓦价格有望翻倍以上，TAM有望实现4~5倍的增长 功率模拟器件：SiC/GaN用量非线性增长，高压化重塑价值分布，功率密度提升Drmos同步扩容 -- 传统架构功率器件仅0.62元/W，800V架构下全链路合计有望达到1.2-1.55元/W，翻倍以上，核心变化源自于高压化推动SiC从0到1（SST/PSU），高频化推动GaN渗透率提升（IBC/VRM）； --模拟控制和驱动器件扩容加速，单台AI服务器DrMOS用量从数十颗增至数百颗，单机价值量从数百美元升至数千美元，未来垂直供电（VPD）趋势下，DrMOS向PCB背面/芯片正下方集成，Z轴供电方案（MPS等）对DrMOS性能要求更高，800V下耐压等级、开关频率、精度要求全面升级，价值通胀确定； 被动元件：MLCC/钽电容/电感/薄膜电容/超容全面受益 -- 涨价潮已至：2025年下半年至2026年初，全球被动元器件进入全品类、多轮次涨价周期，涨幅5%-30%，高端品类更高；村田高端MLCC交期拉长至22-24周，库存降至五年低位 -- MLCC单机翻倍以上增长，高端100V以上高压高容缺口扩大；钽电容是VRM低ESR储能核心；电感用量增大，TLVR耦合电感替代传统分立电感+新增补偿电感Lc；薄膜电容SST/800V DC-Link从零到一；超级电容BBU未来标配化，单机柜被动元件合计超2.5万美元 技术变革：800V+垂直供电+TLVR三重驱动。800V避免54V/18.5kA超大电流母线；VPD从平面→背面垂直（PDN 10-15µΩ）→基板集成（7-10µΩ）；TLVR双绕组磁耦合+超薄封装。 建议关注： 功率模拟器件：华峰测控、圣邦股份、华虹、中芯国际、思瑞浦、纳芯微、杰华特、芯朋微、新洁...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p0">
+        <header class="item-head">
+          <div>
+            <div class="item-title">杰瑞股份 / topic 133</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-strong">evidence: strong</span>
+              <span class="badge badge-0.95">confidence: 0.95</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-strong">match: strong</span>
+              <span class="badge badge-41">recall: 41</span>
+            </div>
+          </div>
+          <div class="priority">P0</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">杰瑞股份：</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">此前预期2026年燃机订单指引为8亿美元，电力业务是长期增长点，但具体单价上行空间及AIDC落地确定性仍需验证。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">2026年燃机订单指引大幅上修至10亿美元以上；新客户（台系）燃机成撬单价上涨10%至130-140万美元/MW且含储能配套；AIDC一体化业务今年落地可能性大；明确2027年电力业务利润将成为第一大板块。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">订单量超预期（+25%）、单价超预期（+10%）、AIDC落地节奏超预期（今年内），且首次明确了电力业务利润反超油气装备的时间表（2027年）。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">燃机订单指引; 机组单价; 电力业务利润占比; AIDC业务落地进度</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">直接公司经营数据上修及业务进展更新。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P0复核，重点核实台系客户Rubin测试订单的后续放量潜力及26年10亿美金订单的产能保障情况。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>杰瑞股份： 1、大幅上修燃机订单26年指引（原8e美金，现已拿10e美金，实际指引大幅上修） 2、新客户燃机成撬单价上涨10%至130-140万美元/MW，且有储能配套。该订单体量略小，客户为台系客户，购买燃机+储能做Rubin测试。 3、公司自己主导的AIDC一体化业务，今年落地的可能性较大。 4、27年，电力业务收入贡献争取成为第一大板块，利润贡献确定成为第一大板块。 5、公司2030年内部远期目标置信度提升。且无需考虑SMR，仅靠燃机+SST+储能，便可达成。 观点不再重复。5月三大高管刚刚发布增持，核心票难见的倒车机会。</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p0">
+        <header class="item-head">
+          <div>
+            <div class="item-title">杰瑞股份 / topic 192</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.9">confidence: 0.9</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-strong">match: strong</span>
+              <span class="badge badge-33">recall: 33</span>
+            </div>
+          </div>
+          <div class="priority">P0</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">国产燃机被错杀，坚定看好【中信建投机械】</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">市场此前主要关注AI带动的数据中心电力需求增长，认为燃机供给受限导致订单和价格持续上修，电力业务将成为公司未来核心利润来源。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">大摩报告预测全球燃机订单将于2026年见顶并于2027年下滑，引发板块调整；但中信建投反驳称国产燃机因交期短、具备出海加速逻辑，是全球缺口的有效补充，订单仍在高增且供给偏紧。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">新信息揭示了市场对燃机周期见顶的担忧（估值压制因素），但同时强化了国产燃机（杰瑞）作为“全球缺口补充者”的差异化逻辑，即全球总量见顶不代表国产份额见顶。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">估值倍数; 海外订单指引; 交付周期</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">大摩悲观预期引发板块错杀 -&gt; 机构反驳国产燃机逻辑 -&gt; 杰瑞股份作为国产整机/OEM核心标的，其订单持续性与全球周期的脱钩程度成为核心博弈点。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P0复核，重点核实杰瑞目前在手订单的交付排期是否已排至2026年以后，以及北美客户对国产燃机作为替代方案的接受度变化。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>国产燃机被错杀，坚定看好【中信建投机械】 #今日燃机板块调整原因：# 大摩发布报告，预计全球燃机订单在2026年见顶，2027年起订单下滑，叠加SOFC、燃料电池等补充方案推进，2030年后可能供给过剩。 我们认为： 1️⃣#扩产没有想象中容易、供给端未必会如期增长： 对供给端预测不能简单线性外推，行业扩产从规划到形成稳定交付能力需要时间，且不同厂商、不同机型、不同地区的可交付能力差异较大。重型燃机交付约束来自机头、核心高温部件、长周期锻件、供应链配套、成套集成和现场工程等多个环节。 2️⃣#国产燃机本身就是重要的补充缺口路线、等同于SOFC+发动机等新路线： 海外讨论SOFC、发动机等交付更快的技术路线。一方面，部分路线仍处在早期导入阶段，仍有较多不确定性。另一方面，国产燃机本身即交期较短的重要补充。#考虑最差的情况、如果全球燃机订单下降、国产燃机订单会下降吗？我们只能看到产业仍然维持高景气，国产燃机订单仍在高增、交付周期仍长、有效供给仍偏紧。 总体结论：（1）扩产没有想象中容易，产能过剩一说不谨慎； （2）就算全球燃机订单下降，国产订单不会下降，国产本身就是交期短的重要补充方案，近期出海加速，景气度一片大好。 （3）零部件逻辑同样，很多厂商处于导入海外供应链初期，alpha足够。 坚定看好国产燃机产业链！重点看好中国动力、杰瑞股份等国产燃机整机厂商；推荐应流股份、万泽股份、联德股份等核心零部件缓解。</p>
+          </details>
+        
+      </article>
+    </div>
+      </section>
+    
+      
+      <section class="section">
+        <h2>P1 <span>18</span></h2>
+        <div class="section-body">
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">ASMPT / topic exa_06b184f6478d7be4</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-strong">evidence: strong</span>
+              <span class="badge badge-0.9">confidence: 0.9</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-13">recall: 13</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>www.trendforce.com</span>
+        <a href="https://www.trendforce.com/news/2026/06/11/news-ases-spil-acquires-nt2-8b-plant-amid-spillover-demand-from-tsmc-advanced-packaging-capacity-crunch/" target="_blank" rel="noreferrer">[News] ASE’s SPIL Acquires NT$2.8B Plant Amid Spillover Demand from TSMC Advanced Packaging Capacity Crunch</a>
+      </div>
+    
+        <p class="first-line">[News] ASE’s SPIL Acquires NT$2.8B Plant Amid Spillover Demand from TSMC Advanced Packaging Capacity Crunch</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">此前认为台积电先进封装产能外溢将带动 OSAT 扩产，ASMPT 作为固晶及先进封装设备供应商将受益于此趋势。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">日月光旗下矽品（SPIL）在 2026 年内已完成 5 次工厂收购，累计金额超 227 亿新台币，且明确提及是为了承接台积电外溢的先进封装及测试设备与订单。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">验证了 OSAT 扩产并非“预期”而是“高频且大额的资本支出动作”，且扩产节奏（一年5次收购）显著快于此前市场对 OSAT 资本开支复苏速度的认知。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">OSAT设备订单; 先进封装资本开支; TCB需求</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">台积电产能瓶颈 -&gt; 订单及设备外溢至 OSAT（SPIL） -&gt; SPIL 激进扩产/收购厂房 -&gt; 产生对 ASMPT 先进封装设备（固晶、TCB等）的采购需求。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P0复核，需重点核实 ASMPT 在 SPIL 这一轮密集扩产中的设备份额，特别是 TCB 和先进固晶机的订单确认情况。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>[News] ASE’s SPIL Acquires NT$2.8B Plant Amid Spillover Demand from TSMC Advanced Packaging Capacity Crunch MC Advanced Packaging Capacity Crunch [...] As AI-driven demand continues to strain advanced packaging and testing capacity, SPIL, a subsidiary of ASE, is accelerating its expansion efforts. According to Investor.com, the company has acquired Taiwan Mask Corporation’s Zhunan Plant 6 for NT$2.8 billion. Because the facility is already operational, it is expected to contribute to SPIL’s operations relatively quickly. [...] The deal marks SPIL’s fifth factory acquisition this year. Including the latest purchase from Taiwan Mask Corporation, the company has spent more than NT$22.7 billion on factory acquisitions so far in 2026, according to Mirror Daily. [...] ## TSMC Demand Drives OSAT Capacity Expansion [...] The move comes as TSMC continues to expand outsourcing of its back-end adva...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">国城矿业 / topic 2</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-strong">evidence: strong</span>
+              <span class="badge badge-0.9">confidence: 0.9</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-strong">match: strong</span>
+              <span class="badge badge-60">recall: 60</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">【东吴电新】碳酸锂周度更新（6.5-6.11）：本周继续去库，锂价超跌后回升</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">此前认知认为碳酸锂价格在16-17万元企稳，受枧下窝复产推迟及去库驱动，价格中枢有望回升至18-20万元。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">本周碳酸锂继续去库957吨，且明确提及枧下窝用地预审注销导致复产预期进一步推迟，同时指出有效可交割品因加工成本问题依然偏紧。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">强化了供给端扰动（枧下窝复产推迟）和去库逻辑的确定性，验证了此前价格回升至18-20万的中枢判断，并提供了具体的周度库存和产量数据支持。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">碳酸锂价格; 枧下窝复产预期; 锂库存去化速度</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">枧下窝复产推迟 -&gt; 行业供给收缩预期强化 -&gt; 碳酸锂价格中枢上移 -&gt; 国城矿业（党坝锂矿）利润弹性释放。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点核实枧下窝用地预审注销的官方公告或行业确认，并关注国城矿业党坝项目的最新建设/投产进度以匹配价格上行期。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>【东吴电新】碳酸锂周度更新（6.5-6.11）：本周继续去库，锂价超跌后回升 #价格：本周碳酸锂现货价格上涨、精矿价格稳定。SMM电池级16.65万元/吨，周环比+2%，锂辉石精矿（CIF中国）2458美元/吨，周环比-0.2%。期货主力合约 LC2609 价格从16.4万（2026/6/5）上涨至17.5万，涨幅+6.2%。 #库存：本周库存下降957吨至9.8万吨，较26年初去库1.2万吨，其中下游库存较上周环增194吨至4.7万吨，冶炼厂库存环减21吨至1.6万吨，贸易商库存环减1030吨至3.5万吨。仓单量5.5万手，周环比-1.8%。 #产量：本周产量增加85吨至2.6万吨，其中辉石提锂产量环增230吨至15445吨，盐湖产量环减315吨至4630吨，云母提锂产量环增90吨至3140吨。 #供给紧缺逻辑不变、价格呈回升趋势。本周枧下窝用地预审注销，枧下窝复产预期推迟。当前仓单增量主要来源于老货翻新、回收料、以及部分地区辉石料，实际用于生产或面临二次加工成本，有效可交割品仍偏紧。不考虑津巴、江西、澳洲影响，26年供给209万吨，新增40万吨；而需求210万吨，增量46万吨，26年将明显去库，且27年完全紧平衡，因此预计碳酸锂价格中枢18-20万/吨。 投资建议：看好具备优质资源且利润弹性较大的公司，重点推荐赣锋锂业、国城矿业、盛新锂能、大中矿业、永兴材料、天齐锂业、中矿资源、华友钴业、雅化集团、藏格矿业，关注盐湖股份。 风险提示：需求不及预期</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">东山精密 / topic 55</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-medium">match: medium</span>
+              <span class="badge badge-21">recall: 21</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">【国金计算机&amp;科技】#唯科科技：认知差巨大的光_自产MT插芯并大幅拓产_临近涨价节点</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">东山精密被视为AI光通信核心标的，逻辑在于1.6T升级驱动PCB/mSAP需求及索尔思光芯片协同，关注点在于产能利用率和份额兑现。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">光模块关键零部件MT插芯在1.6T阶段配比关系从1:2提升至1:4，且由于日本供应受限及原材料涨价，正面临供需紧张及潜在40%的涨价空间。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">从底层零部件（MT插芯）视角验证了1.6T升级带来的物料清单（BOM）数量翻倍及供应链紧缺压力，强化了1.6T放量对上游组件需求的边际拉动。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">1.6T光模块BOM成本; MT插芯供需格局; 光模块组件毛利率</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">1.6T需求爆发 -&gt; MT插芯配比翻倍(1:4) -&gt; 供应链紧缺/涨价 -&gt; 影响光模块厂商（如东山精密旗下索尔思）的组件保供能力及成本控制。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点复核索尔思在1.6T光模块研发中MT插芯的供应链稳定性，以及东山精密自身在FAU/MT插芯等精密组件领域的潜在延伸可能。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>【国金计算机&amp;科技】#唯科科技：认知差巨大的光_自产MT插芯并大幅拓产_临近涨价节点 #插芯供需紧张_临近涨价节点_量价齐升# ——和光模块配比关系在从1:2提升到到1:4。mt插芯很难做，不仅 MPO 跳线需要用，光模块也要用。光模块和 MPO 对插，400G和800G，一端光模块和MPO各需要1个，1:2关系。到1.6T阶段，一端光模块和MPO各需要2个，1:4关系。 ——后边存在涨价态势和空间。供给侧，日本Senko已经满产状态，拓产节奏慢，但是来自MPO和光模块客户的需求极大，而且制作插芯的耗材钨钢针在涨价，后续仅考虑将价格提升至Senko水平，便具备40%提价空间。 #并购久腾后_大力拓产_客户进展顺利# ——久腾通讯并购落地，完成MPO跳线及核心零部件MT插芯，以及MTFA的研发及生产。 ——大幅拓产，mt插芯月产能600万颗，跻身行业头部。 ——客户进展顺利，mt插芯是光模块和MPO的通用零部件，光模块客户公司与AAOI合作顺利，国内增量光模块公司需求亦迫切，MPO客户与罗森博格（拿下AWS订单，收入翻三倍）、康普合作顺利。 #插芯只是开始_后续延展空间巨大# ——mt插芯，是光模块里MT-FA 的核心部件，后续有望大幅拓产FA，实现MTFA整部件出货。 ——mt插芯，是MPO里核心部件，后续有望延展至整条MPO代工。 ——mt插芯作为核心稀缺部件，竞争格局极佳，且后续延展性很大，值得高度关注。 风险提示：市场竞争加剧，下游需求不及预期，客户进展不及预期等 联系人：郑元昊/孙恺祈/刘高畅</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">东方钽业 / topic 202</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-strong">match: strong</span>
+              <span class="badge badge-31">recall: 31</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">近期大盘受海外宏观影响振幅加大，我们认为短期可适当布局低估值的传统行业龙头，建议关注：1）高股息板块，建筑里面的央企和出海标的，比如精工钢构、中国建筑、中国中铁、中材国际、江河集团等，以及建材里面的水泥和消费建材，比如麦加芯彩、华新建材、塔牌集团、兔宝宝；2）供给侧出清后盈利出现拐点的龙头公司，比如鸿路钢构、北新建材、三棵树。</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">东方钽业被视为AI、商业航天及军工需求驱动的钽铌加工龙头，市场关注其在钽电容和半导体靶材的放量。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">明确提及东方钽业在“薄膜铌酸锂”等高端材料领域正在进行“积极送样验证”。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">此前认知侧重于成熟的钽粉钽丝业务，新信息强化了公司在薄膜铌酸锂这一前沿光通信材料领域的国产替代进度和验证状态，属于从“逻辑预期”向“产品验证”阶段的边际推进。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">薄膜铌酸锂验证进度; 高端材料营收占比; 估值溢价</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">薄膜铌酸锂 -&gt; 下一代高速光模块核心材料 -&gt; 东方钽业送样验证 -&gt; 成功后进入光通信供应链 -&gt; 业绩与估值双升</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点核实薄膜铌酸锂的具体送样客户（如光模块厂商）及验证反馈，关注后续公告中关于新材料产能建设的表述。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>近期大盘受海外宏观影响振幅加大，我们认为短期可适当布局低估值的传统行业龙头，建议关注：1）高股息板块，建筑里面的央企和出海标的，比如精工钢构、中国建筑、中国中铁、中材国际、江河集团等，以及建材里面的水泥和消费建材，比如麦加芯彩、华新建材、塔牌集团、兔宝宝；2）供给侧出清后盈利出现拐点的龙头公司，比如鸿路钢构、北新建材、三棵树。 但中期来看，AI、核聚变和商业航天等新兴赛道的兴起，带动上游材料不断推陈出新，高端材料需求迎来爆发，而持续投入研发并形成产品壁垒的公司有望实现弯道超车，在阶段性回调后迎来加仓良机，建议关注：1）持续迭代的高端电子布板块，比如中国巨石、中材国际、国际复材，2）即将迎来放量的高端TR电感和PCB钻针板块，比如龙磁科技、铂科新材、中钨高新，3）正在积极送样验证的芯片封装玻璃基板、薄膜铌酸锂和SCPI膜，比如凯盛科技、天通股份、东方钽业、稀美资源和钧达股份。</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">东材科技 / topic 45</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-strong">match: strong</span>
+              <span class="badge badge-43">recall: 43</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">PCB上游&amp;光纤&amp;电容持续看好，坚定信心【东北计算机】0611</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">此前认知为AI服务器需求推动M8/M9及PPO树脂需求，眉山新产能释放有望填补缺口并提升份额。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">行业调研显示PPO头部供应已出现明确供需缺口，且同业圣泉集团单月订单（560t）远超供应能力（150t），证实了行业性的供需极度紧张。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">从“预期缺口”转向“确认缺口”，并给出了具体的订单/产能比数据（约3.7倍缺口），强化了树脂涨价和订单外溢至东材科技的确定性。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">PPO/PPE供需缺口; 树脂价格; 订单放量速度</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">AI服务器PCB需求激增 -&gt; 上游PPO树脂供不应求 -&gt; 头部供应商产能受限 -&gt; 订单外溢至东材科技等具备产能的二梯队龙头 -&gt; 推动涨价及份额提升。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点核实东材科技当前PPO/M8树脂的排产率及是否有调价动作。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>PCB上游&amp;光纤&amp;电容持续看好，坚定信心【东北计算机】0611 #PCB上游近期核心避开博弈板块，拥抱确定性放量&amp;技术升级，同时继续关注生益科技产业链 1?铜箔：优先看好扩产进展较快（锁定2027三船产能，领先扩产和放量），客户放量进展较快、载体箔（SN下单）+HVLP多布局的【德福科技】（预计Q3结构生益、TG、SX三分天下）。第一目标1500e，调整即机会。 2?树脂：PPO头部供应已出现明确的供需缺口，看好确定性涨价和确定性订单的【圣泉集团】（单月订单560t，实际供应能力150t）、【东材科技】，目标1000e，其他关注呈和科技、同宇新材、中化国际。 3?添加剂：成为技术升级最大黑马方向，关注Q3化学法硅微粉涨价的可能性，关注TG和生益供应结构变化，继续看好【凌玮科技】、【联瑞新材】，调整即机会，看好全年表现不博弈。 4?PCB棒材：按照0.5g对应钻针1只来看，行业存在较大供需缺口，关注进展较快的【厦门钨业】。 #继续关注光纤板块Q2业绩确定性# 核心继续关注【远东股份】，Q1光纤业绩展露头脚，预计Q2进一步表现，同时关注与海外客户AIDC业务进展的确定性。 #电容或有望大面积开始涨价# 核心继续【江海股份】，6月环比5月AIDC出货量有望增长2倍，7月预计将会新一轮涨价，关注Q3海外大厂订单进展。同时关注【王子新材】SST薄膜电容进展。</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">东材科技 / topic exa_c0bcd1805f1402cd</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-15">recall: 15</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>www.marketscreener.com</span>
+        <a href="https://www.marketscreener.com/news/anthropic-pursues-data-center-leases-seeks-financial-backing-from-google-the-information-reports-ce7f5cd8dd80f424" target="_blank" rel="noreferrer">Anthropic pursues data center leases, seeks financial backing from Google, The Information reports | MarketScreener</a>
+      </div>
+    
+        <p class="first-line">Anthropic pursues data center leases, seeks financial backing from Google, The Information reports | MarketScreener</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">AI算力基础设施建设（如英伟达链条）驱动高频高速树脂需求，东材科技作为M8/M9及PPO树脂核心供应商受益于行业高景气。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">AI巨头Anthropic计划租赁并直接管理超过1GW容量的自有数据中心，并寻求谷歌的财务担保，标志着头部模型厂商从租用云服务转向自建/直管大规模算力基础设施。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">需求端从“云服务商采购”扩展至“模型厂商自建”，1GW的超大规模增量明确了高频高速材料（M8/M9/PPO）的中长期需求确定性，且自建中心往往追求更高规格的定制化硬件，有利于高端树脂份额提升。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">M8/M9树脂需求量; PPO/PPE供需缺口; AI服务器PCB升级进度</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">Anthropic自建数据中心 -&gt; 增加AI服务器及网络设备订单 -&gt; 传导至台系/大陆CCL厂商（生益科技等） -&gt; 增加对东材科技高频高速树脂的采购。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点关注该1GW项目后续对应的硬件招标中，是否有东材科技核心客户（如生益、台系CCL）的份额变化。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>Anthropic pursues data center leases, seeks financial backing from Google, The Information reports | MarketScreener Anthropic pursues data center leases, seeks financial backing from Google, The Information reports | MarketScreener [...] # Anthropic pursues data center leases, seeks financial backing from Google, The Information reports [...] Published on 06/11/2026 at 01:49 pm EDT - Modified on 06/11/2026 at 01:52 pm EDT [...] June 11 - AI firm Anthropic is planning to lease and manage its own data centers and is seeking financial backing from Alphabet&#x27;s Google for the lease payments, The Information reported on Thursday. [...] o Anthropic, the creator of the Claude Code AI assistant, has signed more than a dozen preliminary agreements to lease U.S. data centers with a combined capacity of more than 1 GW, The Information reported, citing sources with direct knowledge of the plans. [...]...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">国瓷材料 / topic 12</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-strong">match: strong</span>
+              <span class="badge badge-32">recall: 32</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">推荐国产化&amp;半导体材料主线</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">国瓷材料在化学法球硅领域具备技术储备，主要逻辑在于先进封装带来的填料国产替代预期。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">明确指出国瓷材料在AI-PCB用化学法球硅和先进封装填料领域，针对“台系客户”的验证正在推进中，且行业面临日系供应风险及下半年涨价预期。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">从“具备产品能力”向“进入台系核心供应链验证阶段”跨越，并新增了日系断供风险背景下的涨价预期，强化了国产替代的紧迫性和确定性。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">化学法球硅渗透率; 台系客户订单量; 产品毛利率</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">地缘政治风险 -&gt; 日系材料供应不确定性 -&gt; 台系封装/PCB大厂加速验证大陆供应商 -&gt; 国瓷材料化学法球硅放量及涨价。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点核实台系具体客户名单及验证通过的预计时间节点，关注下半年填料价格走势。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>推荐国产化&amp;半导体材料主线 2026年6月11日，求是网发文指出，自2025年11月日本首相高市早苗发表涉台错误言论以来，日本国家战略加速军事化，“新型军国主义”日益显现。高端材料国产化刻不容缓。 # 电子特气： 六氟化钨需求快速增长，日本地区可能断供，涨价，最硬逻辑线# 中船特气、中巨芯、昊华、和远、华特气体（锗烷）。 # 硅微粉填料： 在AI-PCB用化学法球硅和先进封装用填料领域，日本仍占据重要市场份额；填料下半年有望涨价# 联瑞新材（sy加单、超预期！）、国瓷（台系客户验证推进中） [爆竹]风险提示：需求/扩产不及预期、竞争加剧、涨价不及预期</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">国瓷材料 / topic exa_1dd9fdc251aaf136</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-13">recall: 13</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>www.prnewswire.com</span>
+        <a href="https://www.prnewswire.com/apac/zh/news-releases/-computex-2026--40--ai-302797815.html" target="_blank" rel="noreferrer">技嘉 COMPUTEX 2026 展現 40 年創新里程碑 AI、電競與設計實力獲國際肯定</a>
+      </div>
+    
+        <p class="first-line">技嘉 COMPUTEX 2026 展現 40 年創新里程碑 AI、電競與設計實力獲國際肯定</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">AI服务器及高性能硬件对供电规格的提升（如64相供电）将显著拉动高容、高可靠性MLCC及其上游陶瓷粉体的需求。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">技嘉在COMPUTEX 2026展示的X870E AORUS INFINITY主板明确采用了“太空级散热材料”及“低轨卫星级Quad OptiMOS技术”，并实现5120A的极端电流输出。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">强化了AI硬件向“极端物理规格”演进的确定性，特别是首次明确提及“低轨卫星级”技术下沉至消费/工作站级主板，这为国瓷材料在低轨卫星陶瓷外壳及高端MLCC粉体的跨领域应用提供了更强的需求背书。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">高端MLCC粉体需求量; 陶瓷基板/外壳渗透率; 高容MLCC单机价值量</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">AI/高性能主板供电规格翻倍（64相/5120A） -&gt; 必须使用更多高容/高压MLCC以平滑电流 -&gt; 核心材料MLCC陶瓷粉体需求爆发 -&gt; 国瓷材料作为全球核心供应商受益。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点核实国瓷材料在台系主板供应链（如技嘉、华硕）中的高端粉体渗透率，以及其陶瓷外壳在低轨卫星/高性能计算领域的最新验证进展。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>技嘉 COMPUTEX 2026 展現 40 年創新里程碑 AI、電競與設計實力獲國際肯定 台北2026年6月12日 /美通社/ -- 全球電腦領導品牌技嘉科技以 40 週年主題「ENTER INFINITY」參展 COMPUTEX 2026，透過 AI 運算、電競應用、產品設計與使用體驗等創新成果，展現品牌四十年來持續推動科技創新與智慧運算發展的實力。展出期間，多項產品獲得國際媒體與產業機構肯定，並榮獲 Best of COMPUTEX、Editor&#x27;s Choice 等多項獎項。 [...] 本次展出焦點之一為 X870E AORUS INFINITY NEXT 主機板，結合航太科技與資料中心級工程設計、先進散熱技術與獨特美學風格，獲得國際媒體廣泛關注。該產品採用火箭推進器等級散熱材料，搭配透過 3D 金屬列印技術實現的 AI Gyroid 散熱結構，可提升最高 44% 的散熱表面積，並整合低軌衛星與資料中心級 Quad OptiMOS 技術，搭載 64 相供電設計，可提供高達 5,120 安培總電流輸出。Tom&#x27;s Hardware 更評價其為「結合前所未見的太空級散熱工程與獨樹一幟的設計美學」。同時，技嘉也推出完整的 INFINITY 系列產品，涵蓋主機板、顯示卡、電競周邊與機殼，將 ENTER INFINITY 的設計理念延伸至整個 PC 生態系。 [...] 技嘉亦展示 AI 技術與電競應用如何在產品生態系中深度融合。從 AI TOP 解決方案、AI PC 到獲獎的 AORUS GeForce RTX™ 5090 AI BOX，完整展現從日常生產力應用到進階 AI 開發工作流程的地端 AI 運算能力。榮獲 COMPUTEX 2026 Best Choice Award 的 AORUS MASTER 16 電競筆電，則展現技嘉在 AI 與高效能電競體驗的持續投入。此外，技嘉推出全球首款 27 吋 5K 多模式 Mini LED 電競螢幕 FM275K16P，進一步鞏固其在次世代顯示技術領域的領導地位。 [...] 除了效能與 AI 創新之外，設計美學同樣是本次...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">国瓷材料 / topic exa_46d65e8b41e2f746</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-strong">evidence: strong</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-13">recall: 13</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>www.trendforce.com</span>
+        <a href="https://www.trendforce.com/news/2026/06/11/news-south-korea-chip-export-volume-falls-yet-revenue-surges-may-dram-370-nand-207/" target="_blank" rel="noreferrer">[News] South Korea Chip Export Volume Falls Yet Revenue Surges; May DRAM +370%, NAND +207%</a>
+      </div>
+    
+        <p class="first-line">[News] South Korea Chip Export Volume Falls Yet Revenue Surges; May DRAM +370%, NAND +207%</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">国瓷材料作为MLCC粉体和先进封装球硅材料供应商，受益于AI服务器带来的高容MLCC需求和先进封装材料用量提升。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">韩国5月DRAM出口额同比激增370%，NAND增长207%，且单位重量的出口价值提升3.1倍，显示HBM及高价值服务器存储芯片需求极度强劲。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">强化了存储端向高价值、高集成度（HBM/先进封装）转型的确定性，这不仅拉动封装用球硅需求，更通过存储模组对高容MLCC的刚需传导至上游粉体。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">高容MLCC粉体需求; 化学法球硅用量; 三星电机/SK海力士供应链景气度</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">韩国存储芯片出口额暴增 -&gt; HBM/服务器DRAM出货增加 -&gt; 存储模组配套高容MLCC需求增加 + 先进封装球硅需求增加 -&gt; 国瓷材料（粉体/球硅供应商）受益</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点核实国瓷近期对韩系客户（三星、海力士相关供应链）的球硅及高端粉体出货环比增速。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>[News] South Korea Chip Export Volume Falls Yet Revenue Surges; May DRAM +370%, NAND +207% Rising memory prices are creating an unusual divergence in South Korea’s semiconductor export data. As noted by Seoul Economic Daily, export revenue is rising sharply even as export volume by weight declines, highlighting growing demand for lightweight, high-value chips such as HBM. [...] As the report notes, according to data released by the Korea International Trade Association (KITA), semiconductor export volume totaled 3,242 tons in April, down 11.9% from a year earlier. Export volume also recorded year-over-year declines in February and March. In contrast, semiconductor exports reached US$31.895 billion (approximately KRW 47.98 trillion) in April, up 173.5% from a year earlier. While export volume declined by more than 10% on a weight basis, export revenue rose to more than 2.7 times the level...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">国瓷材料 / topic exa_75e6e8a2f3ae5ca0</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-13">recall: 13</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>chargedevs.com</span>
+        <a href="https://chargedevs.com/newswire/mersen-launches-ac-dc-combined-fuses-up-to-1000-v-1000-a-for-ev-charging-and-energy-storage/" target="_blank" rel="noreferrer">Charged EVs | Mersen launches AC/DC combined fuses up to 1,000 V/1,000 A for EV charging and energy storage - Charged EVs</a>
+      </div>
+    
+        <p class="first-line">Charged EVs | Mersen launches AC/DC combined fuses up to 1,000 V/1,000 A for EV charging and energy storage - Charged EVs</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">国瓷材料受益于新能源及AI架构向高压化（800V/1000V）演进，带动高压陶瓷电容及相关陶瓷材料需求。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">Mersen推出1000V/1000A AC/DC一体化高压熔断器，并提及WACKER的陶瓷化硅橡胶（ELASTOSIL）在1300℃热失控测试中表现优异。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">新信息通过具体产品规格（1000V/1000A）验证了电力电子架构向更高电压、更高集成度演进的确定性，并强调了“陶瓷化”材料在极端热管理中的关键作用，这超出了单纯的MLCC范畴，扩展至陶瓷化功能材料领域。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">高压陶瓷材料需求; 陶瓷化高分子材料渗透率; 新能源车及储能安全标准</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">高压架构演进 -&gt; 提升被动元器件（MLCC/熔断器）规格 -&gt; 增加高性能陶瓷粉体/陶瓷基板需求；热失控防护需求 -&gt; 陶瓷化材料应用增加 -&gt; 利好具备陶瓷粉体改性能力的国瓷材料。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">跟踪国瓷材料在新能源高压快充及陶瓷化防火材料领域的客户验证进度，关注其陶瓷粉体在非MLCC领域的边际增量。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>Charged EVs | Mersen launches AC/DC combined fuses up to 1,000 V/1,000 A for EV charging and energy storage - Charged EVs # EV Engineering News ## Mersen launches AC/DC combined fuses up to 1,000 V/1,000 A for EV charging and energy storage Posted June 11, 2026 by Charged EVs &amp;amp; filed under Newswire, The Tech. [...] Mersen has introduced a new generation of high-performance fuses that combine AC and DC ratings in a single compact housing—eliminating the need for separate fuse types across AC and DC power stages in the same installation. The company explains that this simplifies procurement and space requirements for equipment manufacturers building inverters, solid-state transformers, charging stations and energy storage systems that handle both current types. [...] The range covers standard AC, aR and fast-acting fuse configurations. Two new sizes extend coverage to DC applications u...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">快克智能 / topic exa_3702c4a6c3f5b153</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-strong">evidence: strong</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-13">recall: 13</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>www.trendforce.com</span>
+        <a href="https://www.trendforce.com/news/2026/06/11/news-ases-spil-acquires-nt2-8b-plant-amid-spillover-demand-from-tsmc-advanced-packaging-capacity-crunch/" target="_blank" rel="noreferrer">[News] ASE’s SPIL Acquires NT$2.8B Plant Amid Spillover Demand from TSMC Advanced Packaging Capacity Crunch</a>
+      </div>
+    
+        <p class="first-line">[News] ASE’s SPIL Acquires NT$2.8B Plant Amid Spillover Demand from TSMC Advanced Packaging Capacity Crunch</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">快克智能作为国产TCB设备潜力供应商，正处于大客户付费打样及验证阶段，市场预期其受益于先进封装产能扩张。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">全球封测巨头日月光旗下硅品（SPIL）在2026年内已完成5次工厂收购，累计耗资超227亿新台币，且明确提及是为了承接台积电外溢的先进封装及测试订单。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">新信息证实了下游OSAT厂商扩产的力度和紧迫性远超此前预期（一年内5次收购），为快克智能TCB设备从“付费打样”向“批量订单”转化提供了极强的行业β支撑和更明确的时间表。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">TCB设备订单量; 先进封装设备国产替代进度; 2026-2027年营收预期</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">台积电产能紧缺 -&gt; 外溢至OSAT（硅品/日月光） -&gt; OSAT激进扩产购厂 -&gt; 产生对TCB（热压键合）等先进封装设备的增量采购需求 -&gt; 快克智能作为国产替代供应商受益。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点核实快克智能TCB设备在台系封测厂或其大陆工厂的验证进度，关注是否有针对新厂扩产的招标信息。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>[News] ASE’s SPIL Acquires NT$2.8B Plant Amid Spillover Demand from TSMC Advanced Packaging Capacity Crunch As AI-driven demand continues to strain advanced packaging and testing capacity, SPIL, a subsidiary of ASE, is accelerating its expansion efforts. According to Investor.com, the company has acquired Taiwan Mask Corporation’s Zhunan Plant 6 for NT$2.8 billion. Because the facility is already operational, it is expected to contribute to SPIL’s operations relatively quickly. [...] The deal marks SPIL’s fifth factory acquisition this year. Including the latest purchase from Taiwan Mask Corporation, the company has spent more than NT$22.7 billion on factory acquisitions so far in 2026, according to Mirror Daily. [...] The move comes as TSMC continues to expand outsourcing of its back-end advanced packaging and testing operations. Investor.com notes that SPIL remains unable to keep pace...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">新金路 / topic 113</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-strong">match: strong</span>
+              <span class="badge badge-26">recall: 26</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">️️【强推新金路|5】#宏观篇——AI小金属不是传统有色而是科技周期核心资产，回调即是布局良机</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">新金路被定位为从传统氯碱向栗木矿锡钨钽铌资源转型的AI战略小金属标的，核心逻辑在于资源禀赋与AI硬件周期的耦合。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">该观点明确提出AI小金属的定价逻辑应脱离美联储利率定价体系，转而由AI、电力、算力等科技周期重塑需求曲线，并强调回调是布局良机。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">从宏观叙事层面强化了标的的“科技属性”而非“周期属性”，将宏观利率扰动定义为情绪面影响，而非基本面恶化，为估值逻辑提供了新的支撑框架。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">估值逻辑; 风险偏好; AI小金属需求预期</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">宏观情绪扰动导致有色板块回调 -&gt; 逻辑重塑：AI小金属脱离利率定价 -&gt; 强化栗木矿资源稀缺性 -&gt; 支撑新金路估值修复。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点观察市场是否接受“AI小金属脱离利率定价”这一新叙事，并关注股价在回调后的支撑力度。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>️️【强推新金路|5】#宏观篇——AI小金属不是传统有色而是科技周期核心资产，回调即是布局良机 [玫瑰]#有色回调主要是宏观情绪扰动。近期原油上涨、利率预期反复，压制了资源品风险偏好。但美国未来大概率不会加息，财政端对高利率已经非常敏感，继续加息只会进一步放大债务压力，不能简单按“加息压制有色”的逻辑去交易；同时铜、铝仍在高位，说明资源品定价已不只是传统需求，而是AI、电力、算力、高端制造在重塑需求曲线。 [玫瑰]#小金属不该按美联储定价。公司栗木矿的锡、钨、钽、铌，都是AI时代关键小金属，分别受益电子封装、PCB探针、钽电容、靶材及高性能材料升级，核心驱动不是利率扰动，而是AI和高端制造扩张。 [玫瑰]#科技周期不会因宏观扰动熄火。中美都要发展AI和先进制造，战略小金属需求趋势明确，短期跌的是情绪，长期看的还是资源稀缺和产业趋势。 公司核心资产栗木矿不是传统有色逻辑，而是多种AI战略金属的组合资产，是A股稀缺的“AI金属资源”标的，欢迎联系交流</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">新金路 / topic 135</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-strong">match: strong</span>
+              <span class="badge badge-28">recall: 28</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">【强推新金路|4】需求端分析二：钽——被低估的未来金属！从出口数据看需求大增30%</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">认为AI服务器对钽电容有拉动，但需求增速预期普遍在10%左右，处于逻辑推导阶段。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">通过海关出口数据验证，钽电容主要产地（捷克、墨西哥等）出口量在25-26年持续高增，实际需求增速或超30%，远超此前专家预期的10%。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">需求端从“逻辑推演”转向“高频数据验证”，且增速量级（30% vs 10%）存在显著预期差，强化了栗木矿作为稀缺钽资源方的估值溢价。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">钽价; AI小金属需求; 栗木矿估值溢价</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">AI服务器需求 -&gt; 钽电容厂商（国巨/京瓷）产能释放 -&gt; 钽原料需求超预期 -&gt; 唯一钽矿标的新金路受益。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点核实海关出口数据的真实性及持续性，并关注钽精矿市场价格是否开始启动。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>【强推新金路|4】需求端分析二：钽——被低估的未来金属！从出口数据看需求大增30% [玫瑰]#AI驱动钽电容需求激增。钽电容是钽的第一大下游(占比30%)，受益AI服务器迭代用量快速增长，高端产能被国巨(70%)、京瓷(30%)两家海外巨头垄断。 [玫瑰]#出口数据已全面放量。两家产能集中在捷克、墨西哥、萨尔瓦多、泰国、中国五国，#25年出口量同比+245.9%/28.4%/6.9%/37.4%/54.3%，26年再+37%/45%/32.8%/12.2%/29.6%，持续高增。 [玫瑰]#此前专家预期钽电容需求增速仅约10%，但出口数据显示实际增速或超30%，AI景气度加速，钽需求有望持续超预期。 公司核心资产栗木矿是A股唯一钽矿资源标的，是AI未来金属最纯正的标的，欢迎联系交流</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">杰瑞股份 / topic 191</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-strong">match: strong</span>
+              <span class="badge badge-35">recall: 35</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">浙商机械 【AIDC设备】AI需求远未结束，重视发电板块回调机会！</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">杰瑞股份作为AIDC发电设备核心标的，受益于全球燃机供给紧缺及订单价格上修，电力业务被视为未来核心增长极。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">大摩报告上修全球AIDC主电设备潜在供给能力至135GW，并预测2027年燃机订单回落、2030年供需转向平衡；而卖方机构反驳称扩产规划不等于有效产能，且AI需求模型偏静态，强调“燃机+燃发+储能”组合供电趋势。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">新信息揭示了市场对燃机行业“产能过剩”和“订单见顶”的担忧（利空边际），但同时强化了“综合能源协同”供电架构的趋势，这对具备系统集成能力的杰瑞是逻辑强化。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">燃机订单指引; 行业供需格局; AIDC一体化落地</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">大摩报告引发西门子及板块回调 -&gt; 市场担忧燃机供给过剩及订单见顶 -&gt; 卖方反驳强调有效产能受限及综合供电方案 -&gt; 杰瑞股份作为具备集成能力的OEM商，其订单持续性需重新评估。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点核实杰瑞股份目前在手订单的交付排期，以及北美客户对“燃机+储能”组合方案的询价意向，以验证大摩的“订单见顶论”是否影响公司实际经营。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>浙商机械 【AIDC设备】AI需求远未结束，重视发电板块回调机会！ 事件：今日AIDC发电设备板块大幅回调，或系大摩关于西门子的报告引发市场担忧。我们认为市场存在过度解读。 报告核心内容：1）随着燃气轮机、燃气内燃机SOFC等方案扩产，全球AIDC主电设备的潜在供给能力由此前预计的116GW上修至135GW，其中燃气轮机约97GW，其余来自内燃机和燃料电池等方案。2）预计2026年全球燃气轮机订单预计117GW，2027年订单回落，2030年行业供需关系由紧缺转向平衡。3）西门子2025-2029年营收利润确定性大，公司2028年EV/EBITDA为12.5倍，相较同业折价明显，悲观预期已充分消化，维持对西门子的overweight评级。 [咖啡]我们认为其观点存在以下问题 #1、报告对AIDC发电设备的需求模型偏静态，我们认为AI需求处于快速演进阶段，未来存在持续上修可能。 报告认为2026年后燃机订单逐步见顶，这一判断隐含AI资本开支和数据中心新增需求趋缓的假设。但AI实际刚刚开始，全球CAPEX仍在持续上修，AIDC发电设备仍然全线紧缺。 #2、扩产规划≠有效产能。# 报告将各厂商扩产规划统一纳入2030年供给模型，但扩产公告、设计产能、有效产能和最终交付能力存在较大差异，尤其重型燃机、核心零部件等供应链受限制下，海外厂商扩产效率和实际规划通常存在较大差距。 #3、北美AIDC供电体系是“综合能源协同”而不是“单一设备竞争”。 未来不是燃气轮机、燃气内燃机、储能和SOFC之间互相替代，而是围绕“Fast and Firm Power”形成优势互补、共同供电的组合方案。现在美国越来越多项目采用“燃机+燃发+储能”组合供电架构。 #4、报告对燃机的分析忽略了老旧燃机的替换需求。 报告主要测算AIDC对燃机的需求拉动，但没有考虑大量老旧燃机更新改造、替换需求，低估了长期市场空间。 [太阳]国内燃机OEM、燃发、SOFC国产燃机订单景气度高，国内的燃机、燃发的订单有望持续落地，订单增速并未见顶。看好AIDC发电设备的高景气度，回调请把握机会！ [玫瑰]我们继续看好具备系统...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">精测电子 / topic 1</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-strong">match: strong</span>
+              <span class="badge badge-32">recall: 32</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">KLA市值超过3000亿美元！持续强call量测设备【华西机械】</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">精测电子是A股半导体量检测设备弹性标的，核心逻辑在于存储/先进制程扩产及国产替代，对标全球龙头KLA的估值与技术路径。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">全球量检测龙头KLA市值突破3000亿美元（单日大涨9%），且机构强调2026年本土量测设备进入收入与订单的加速兑现期。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">强化了估值锚点（KLA创新高）与行业趋势确认，将市场关注点从“国产替代逻辑”进一步推向“2026年业绩加速兑现”的确定性预期。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">估值溢价(KLA映射); 2026年订单预期; 市场风险偏好</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">KLA股价大涨反映全球半导体量检测需求超预期 -&gt; 提升国内量检测赛道估值天花板 -&gt; 传导至国内龙头精测电子，强化其作为高弹性标的的投资逻辑。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点核实2026年订单加速兑现的底层数据支撑，关注KLA大涨背后的具体驱动力（如AI或特定先进制程需求）是否能同步传导至精测。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>KLA市值超过3000亿美元！持续强call量测设备【华西机械】 KLA股价大涨+9%，市值超过3000亿美元，逼近2.1万亿元！ A股量测龙头#精测+飞测市值仅1300亿，市值弹性空间16X，是半导体设备弹性最大的环节！无论收入，还是订单，26年本土量测设备已经进入加速兑现期！ 持续强call#精测电子（板块弹性最大）+中科飞测！#</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">精测电子 / topic 118</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-strong">match: strong</span>
+              <span class="badge badge-26">recall: 26</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">【半导体设备板块】（8）：中美共振大行情</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">精测电子被视为半导体量检测设备弹性标的，核心逻辑在于存储和先进制程扩产带动的国产替代及订单落地。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">市场开始强调“中美共振”逻辑，并指出由于交期延长和涨价，设备公司有望走向出海，精测电子被列为空间最大的细分方向首选。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">从单纯的“国内扩产+国产替代”逻辑，边际扩展至“全球产能紧缺导致的交期/涨价红利”以及潜在的“出海”预期，提升了估值天花板。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">出口订单占比; 产品毛利率; 全球市场份额</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">全球半导体扩产 -&gt; 海外设备交期拉长/涨价 -&gt; 国内头部设备厂商（精测等）获得溢出订单或出海机会 -&gt; 业绩与估值双升</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点核实精测电子近期是否有海外询单增加、产品提价意向或海外服务团队扩张动作。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>【半导体设备板块】（8）：中美共振大行情 早在0506，我们已经预判，伴随着海外扩产，设备公司上修等，半导体设备将迎来中美共振大行情，板块性行情我们只提3个线索：1）空间最大的细分方向，#精测电子；2）海外占比最高的零部件，#富创精密；3）存储占比最高，#微导纳米。更进一步，由于交期延长和涨价，设备和零部件公司有望走向出海，这是一个空间更大、急迫性更强的“燃机”故事。 By Txy</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">长源东谷 / topic 191</div>
+            <div class="item-meta">
+              <span class="badge badge-positive">direction: positive</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-medium">match: medium</span>
+              <span class="badge badge-24">recall: 24</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">浙商机械 【AIDC设备】AI需求远未结束，重视发电板块回调机会！</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">认为AIDC发电设备（燃气内燃机）是长源东谷的核心增长逻辑，受益于海外康明斯、卡特等客户扩产及国内燃机替代，但市场担忧供给过剩及需求见顶。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">大摩报告上修全球AIDC主电设备潜在供给能力至135GW并预测2027年订单回落；浙商机械反驳称AI需求模型应动态上修，且扩产规划不等于有效产能，强调‘燃机+燃发+储能’的综合能源协同方案将维持燃气内燃机高景气。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">针对市场对“供给过剩”和“订单见顶”的悲观预期进行了边际修正，明确了燃气内燃机在AIDC供电体系中作为“Fast and Firm Power”不可或缺的协同地位，而非被燃机完全替代。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">燃气内燃机零部件订单量; 海外客户（康明斯/卡特）产能利用率; 估值溢价</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">大摩报告引发板块回调 -&gt; 机构反驳逻辑强化了燃气内燃机在AIDC中的刚需属性 -&gt; 长源东谷作为康明斯、卡特等核心零部件供应商，其燃气机业务的订单持续性得到逻辑支撑。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪，重点关注后续康明斯、卡特等海外大客户的实际排产计划是否受大摩所述“供给增加”影响而放缓，或如浙商所述持续上修。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>浙商机械 【AIDC设备】AI需求远未结束，重视发电板块回调机会！ 事件：今日AIDC发电设备板块大幅回调，或系大摩关于西门子的报告引发市场担忧。我们认为市场存在过度解读。 报告核心内容：1）随着燃气轮机、燃气内燃机SOFC等方案扩产，全球AIDC主电设备的潜在供给能力由此前预计的116GW上修至135GW，其中燃气轮机约97GW，其余来自内燃机和燃料电池等方案。2）预计2026年全球燃气轮机订单预计117GW，2027年订单回落，2030年行业供需关系由紧缺转向平衡。3）西门子2025-2029年营收利润确定性大，公司2028年EV/EBITDA为12.5倍，相较同业折价明显，悲观预期已充分消化，维持对西门子的overweight评级。 [咖啡]我们认为其观点存在以下问题 #1、报告对AIDC发电设备的需求模型偏静态，我们认为AI需求处于快速演进阶段，未来存在持续上修可能。 报告认为2026年后燃机订单逐步见顶，这一判断隐含AI资本开支和数据中心新增需求趋缓的假设。但AI实际刚刚开始，全球CAPEX仍在持续上修，AIDC发电设备仍然全线紧缺。 #2、扩产规划≠有效产能。# 报告将各厂商扩产规划统一纳入2030年供给模型，但扩产公告、设计产能、有效产能和最终交付能力存在较大差异，尤其重型燃机、核心零部件等供应链受限制下，海外厂商扩产效率和实际规划通常存在较大差距。 #3、北美AIDC供电体系是“综合能源协同”而不是“单一设备竞争”。 未来不是燃气轮机、燃气内燃机、储能和SOFC之间互相替代，而是围绕“Fast and Firm Power”形成优势互补、共同供电的组合方案。现在美国越来越多项目采用“燃机+燃发+储能”组合供电架构。 #4、报告对燃机的分析忽略了老旧燃机的替换需求。 报告主要测算AIDC对燃机的需求拉动，但没有考虑大量老旧燃机更新改造、替换需求，低估了长期市场空间。 [太阳]国内燃机OEM、燃发、SOFC国产燃机订单景气度高，国内的燃机、燃发的订单有望持续落地，订单增速并未见顶。看好AIDC发电设备的高景气度，回调请把握机会！ [玫瑰]我们继续看好具备系统...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-p1">
+        <header class="item-head">
+          <div>
+            <div class="item-title">东山精密 / topic 17</div>
+            <div class="item-meta">
+              <span class="badge badge-mixed">direction: mixed</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.85">confidence: 0.85</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-medium">match: medium</span>
+              <span class="badge badge-27">recall: 27</span>
+            </div>
+          </div>
+          <div class="priority">P1</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">【山西证券】中国管控关键材料出口，AI军备竞赛触及原材料层——三条主线！</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">东山精密通过索尔思布局光芯片，受益于1.6T/3.2T光模块升级带来的PCB及光组件需求增长。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">中国正对磷化铟（InP）实施出口管制，该材料是800G/1.6T光模块及光芯片（EML/硅光）的核心衬底，目前供给偏紧且价格预期上行。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">从单纯的“需求驱动”转向“供给约束+成本扰动”，磷化铟管制可能推升索尔思光芯片的原材料成本，但同时强化了具备本土供应链保障的厂商的竞争优势。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">光芯片毛利率; 1.6T光模块交付周期; 索尔思供应链稳定性</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">出口管制 -&gt; 磷化铟衬底供需收紧/价格上涨 -&gt; 索尔思（东山精密协同标的）光芯片成本及产能保障 -&gt; 东山精密光通信业务盈利与份额。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">纳入P1跟踪；需核实索尔思磷化铟衬底的供应商结构（国产 vs 进口占比）以及东山精密对光芯片原材料的储备情况。</div>
+          </div>
+          
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>【山西证券】中国管控关键材料出口，AI军备竞赛触及原材料层——三条主线！ 路透社报道，中国正对磷化铟（InP）实施出口管制。这不是一个孤立事件——从锗、镓、石墨到稀土，再到磷化铟，管制边界正在向AI硬件最底层的原材料环节系统性延伸。AI军备竞赛从算力层、光互联层，已经打到原材料层了。 ① 磷化铟（InP）——AI数据中心高速光互联直接卡脖子材料 InP是800G/1.6T硅光模块的核心衬底，数据中心光互联的增速已经超出硅光芯片产能的释放节奏，InP衬底供给本身就偏紧；叠加管制预期，将系统性推升备货需求与价格预期。光模块产业链中材料端的弹性，当前定价远不充分——中际旭创、新易盛、源杰科技等整链受益；InP衬底环节国内布局稀缺，建议持续跟踪。 ② 六氟化钨（WF₆）——先进制程CVD沉积不可替代的工艺气体 WF₆是7nm以下节点钨栓塞（W-plug）沉积的核心前驱体，台积电、三星、英特尔先进制程每片晶圆都要消耗。中国已是WF₆主要生产国，一旦管制范围扩大，全球先进制程产能将直接承压。 ③ 高纯氧化铝体系——HBM封装、导热填料、电子陶瓷的基础材料 HBM堆叠封装对Low-α球形氧化铝纯度要求极高；AI服务器导热填料（TIM）耗用量级随TDP上升快速扩张；电子陶瓷基板（MLCC、高频基板）对高纯粉体亦持续升级需求。 受益梯队： 第一梯队（InP光互联）：云南锗业 第二梯队（特气WF₆）：中船特气、昊华科技、凯美特气、雅克科技、中巨芯 第三梯队（氧化铝体系）：天马新材、联瑞新材、壹石通 如果说磷化铟卡的是AI数据中心的光互联，六氟化钨卡的是先进制程沉积，那么Low-α球形氧化铝卡的就是HBM与先进封装的可靠性。</p>
+          </details>
+        
+      </article>
+    </div>
+      </section>
+    
+      
+          <details class="section" open>
+            <summary>FILTER <span>18</span></summary>
+            <div class="section-body">
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">ASMPT / topic exa_f6f43339ac300cc7</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-1.0">confidence: 1.0</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-13">recall: 13</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>www.marketscreener.com</span>
+        <a href="https://www.marketscreener.com/news/dassault-airbus-in-new-eurodrone-row-after-fighter-collapse-sources-say-ce7f5cd8dd81f425" target="_blank" rel="noreferrer">Dassault, Airbus in new Eurodrone row after fighter collapse, sources say | MarketScreener</a>
+      </div>
+    
+        <p class="first-line">Dassault, Airbus in new Eurodrone row after fighter collapse, sources say | MarketScreener</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">ASMPT 是先进封装、HBM/CoWoS-L 和国产算力制造扩产的设备受益者，核心逻辑在于半导体封装设备订单弹性。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">达索航空（Dassault）与空中客车（Airbus）因欧洲无人机（Eurodrone）项目的采购变更和份额分配产生纠纷。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息属于航空航天与国防工业领域，与半导体封装设备或 ASMPT 的核心业务完全无关。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">无</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">信息属于国防/航空航天行业纠纷，与半导体封装、TCB、SMT 或 AI 算力投资等标的核心业务及行业变量无关。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>Dassault, Airbus in new Eurodrone row after fighter collapse, sources say | MarketScreener PARIS/BERLIN, June 11 (Reuters) - Dassault Aviation is seeking compensation from Airbus over procurement changes to the delayed Eurodrone programme, three people familiar with the matter said, inflaming tensions after the collapse of their joint fighter jet project as Europe struggles to cooperate on defence. [...] The previously unreported rift centres on a reduced share of work expected for Dassault following a French decision to shelve purchases of the Eurodrone, a competitor to the U.S. Reaper being developed by France, Germany, Italy and Spain. [...] Paris has not formally left the 7-billion-euro Eurodrone programme but its latest defence bill removes funding for purchases of systems up to 2035, citing the arrival of cheaper alternatives more adapted to high intensity warfare. [...] Under Euro...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">东山精密 / topic exa_8e452e992dbd2fc9</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-1.0">confidence: 1.0</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-17">recall: 17</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>www.marketscreener.com</span>
+        <a href="https://www.marketscreener.com/news/dassault-airbus-in-new-eurodrone-row-after-fighter-collapse-sources-say-ce7f5cd8dd81f425" target="_blank" rel="noreferrer">Dassault, Airbus in new Eurodrone row after fighter collapse, sources say | MarketScreener</a>
+      </div>
+    
+        <p class="first-line">Dassault, Airbus in new Eurodrone row after fighter collapse, sources say | MarketScreener</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">东山精密是AI光通信与高端PCB核心标的，受益于1.6T光模块升级及mSAP工艺普及。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">达索航空（Dassault Aviation）与空客（Airbus）因欧洲无人机（Eurodrone）项目采购变更及份额补偿问题产生纠纷。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息属于欧洲航空航天与国防工业领域的商业纠纷，与东山精密的核心业务（AI光模块、苹果链PCB、索尔思光芯片）无任何关联。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">主体识别错误。原文讨论的是欧洲国防工业（达索与空客），与A股电子制造标的东山精密（002384.SZ）完全无关。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>Dassault, Airbus in new Eurodrone row after fighter collapse, sources say | MarketScreener /12 [...] PARIS/BERLIN, June 11 (Reuters) - Dassault Aviation is seeking compensation from Airbus over procurement changes to the delayed Eurodrone programme, three people familiar with the matter said, inflaming tensions after the collapse of their joint fighter jet project as Europe struggles to cooperate on defence. [...] The previously unreported rift centres on a reduced share of work expected for Dassault following a French decision to shelve purchases of the Eurodrone, a competitor to the U.S. Reaper being developed by France, Germany, Italy and Spain. [...] Paris has not formally left the 7-billion-euro Eurodrone programme but its latest defence bill removes funding for purchases of systems up to 2035, citing the arrival of cheaper alternatives more adapted to high intensity warfare. [...]...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">东方钽业 / topic exa_56a3bc71bc11a827</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-1.0">confidence: 1.0</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-13">recall: 13</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>simplywall.st</span>
+        <a href="https://simplywall.st/stocks/us/software/nasdaq-okta/okta/news/okta-okta-is-down-78-after-raising-full-year-revenue-outlook" target="_blank" rel="noreferrer">Okta (OKTA) Is Down 7.8% After Raising Full-Year Revenue Outlook And Highlighting AI Identity Security - Simply Wall St News</a>
+      </div>
+    
+        <p class="first-line">Okta (OKTA) Is Down 7.8% After Raising Full-Year Revenue Outlook And Highlighting AI Identity Security - Simply Wall St News</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">东方钽业作为钽铌加工龙头，核心逻辑在于AI服务器钽电容、半导体靶材及商业航天高温合金的需求增长。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">美国身份认证软件公司Okta上调了2027财年营收指引，并强调AI身份安全业务的增长。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息属于下游软件应用层的网络安全领域，与东方钽业所属的有色金属加工及半导体/航天硬件材料产业链无任何传导关系。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">无</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">搜索结果抓取错误，信息主体为美国软件公司Okta，与东方钽业（钽铌金属加工）无任何业务、客户或产业逻辑关联。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>Okta (OKTA) Is Down 7.8% After Raising Full-Year Revenue Outlook And Highlighting AI Identity Security - Simply Wall St News Okta (OKTA) Is Down 7.8% After Raising Full-Year Revenue Outlook And Highlighting AI Identity Security - Simply Wall St News [...] - In late May 2026, Okta reported first-quarter fiscal 2027 results showing revenue of US$765 million and net income of US$74 million, alongside higher earnings per share than a year earlier and updated guidance calling for full-year revenue of about US$3.19 billion to US$3.21 billion. - The improved outlook, together with Okta’s emphasis on securing emerging AI-driven identity use cases, has sharpened investor focus on how its identity platform could benefit as enterprises modernize their security architectures. [...] To own Okta, you need to believe identity remains a central layer of enterprise security and that an independent platfo...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">东材科技 / topic exa_bfd2e4182951a250</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-1.0">confidence: 1.0</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-17">recall: 17</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>chargedevs.com</span>
+        <a href="https://chargedevs.com/newswire/mersen-launches-ac-dc-combined-fuses-up-to-1000-v-1000-a-for-ev-charging-and-energy-storage/" target="_blank" rel="noreferrer">Charged EVs | Mersen launches AC/DC combined fuses up to 1,000 V/1,000 A for EV charging and energy storage - Charged EVs</a>
+      </div>
+    
+        <p class="first-line">Charged EVs | Mersen launches AC/DC combined fuses up to 1,000 V/1,000 A for EV charging and energy storage - Charged EVs</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">东材科技的核心投资逻辑在于AI服务器PCB/载板所需的高频高速树脂（M8/M9/BT等）的国产替代与份额提升。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">Mersen公司推出了针对电动汽车充电和储能系统的AC/DC组合熔断器，支持高达1000V/1000A的规格。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息属于电力电子元器件（熔断器）领域，与东材科技主营的高分子电子材料（树脂、薄膜）无直接或间接的产业传导关系。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">该信息涉及的是电力电子元器件（熔断器）的行业动态，与东材科技的高频高速树脂、光学膜等核心业务完全不相关，不构成边际变化。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>Charged EVs | Mersen launches AC/DC combined fuses up to 1,000 V/1,000 A for EV charging and energy storage - Charged EVs # EV Engineering News ## Mersen launches AC/DC combined fuses up to 1,000 V/1,000 A for EV charging and energy storage Posted June 11, 2026 by Charged EVs &amp;amp; filed under Newswire, The Tech. [...] Mersen has introduced a new generation of high-performance fuses that combine AC and DC ratings in a single compact housing—eliminating the need for separate fuse types across AC and DC power stages in the same installation. The company explains that this simplifies procurement and space requirements for equipment manufacturers building inverters, solid-state transformers, charging stations and energy storage systems that handle both current types. [...] The range covers standard AC, aR and fast-acting fuse configurations. Two new sizes extend coverage to DC applications u...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">东材科技 / topic exa_f21ac9556592d7e2</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-1.0">confidence: 1.0</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-17">recall: 17</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>techcrunch.com</span>
+        <a href="https://techcrunch.com/2026/06/11/microsoft-taps-alt-carbon-in-sign-of-indias-growing-rile-in-carbon-removal/" target="_blank" rel="noreferrer">Microsoft taps Alt Carbon in sign of India’s growing role in carbon removal | TechCrunch</a>
+      </div>
+    
+        <p class="first-line">Microsoft taps Alt Carbon in sign of India’s growing role in carbon removal | TechCrunch</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">东材科技的核心投资逻辑在于AI服务器PCB升级带动的M8/M9高频高速树脂、BT载板树脂及PPO/PPE材料的供需缺口与份额提升。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">微软与印度初创公司Alt Carbon签署协议，购买约3.7万吨基于增强岩石风化技术的碳移除信用额度。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息属于碳中和/碳捕集领域，与东材科技所属的电子化学品、AI服务器材料及覆铜板树脂产业链完全无关。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">该信息涉及微软在印度的碳移除信用额度采购，属于环保与ESG领域，与东材科技的高频高速树脂、AI服务器供应链等核心业务无任何逻辑关联或产业传导。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>Microsoft taps Alt Carbon in sign of India’s growing role in carbon removal | TechCrunch Microsoft taps Alt Carbon in sign of India’s growing role in carbon removal | TechCrunch [...] 8:00 AM PDT · June 11, 2026 [...] Microsoft has signed a three-year agreement to buy nearly 37,000 metric tons of carbon removal credits from Indian startup Alt Carbon, marking the tech giant’s first enhanced rock weathering deal in Asia. [...] Under the agreement, Alt Carbon will deliver 36,920 metric tons of carbon dioxide removal credits by 2029 from its Darjeeling Revival Project in eastern India. Microsoft also has an option to purchase additional volumes if the startup meets delivery and verification milestones. [...] Alt Carbon has issued nearly 10,000 carbon-removal credits through enhanced rock weathering to date, making it the world’s largest issuance of such credits, according to Agarwal. The sta...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">国城矿业 / topic 18</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-1.0">confidence: 1.0</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-strong">match: strong</span>
+              <span class="badge badge-36">recall: 36</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">20260611今日段子汇总</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">国城矿业被视为锂矿板块弹性标的，受益于碳酸锂价格企稳回升及党坝锂矿资源开发。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">原文为一份多行业个股简讯汇总，未包含任何关于国城矿业、金鑫矿业、党坝锂矿或碳酸锂供需格局的新增事实或数据。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。原文虽在召回信号中提及国城矿业，但实际正文中完全没有出现该公司的相关动态或行业边际变化。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">原文正文未提及国城矿业及其核心业务变量，属于无效召回，不构成边际变化。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>20260611今日段子汇总 1、江丰电子：公司拟收购凯德石英控制权，标的专注于石英仪器、石英管道、石英舟等石英玻璃制品的研发、生产和销售 2、川金诺：公司为国内领先的湿法磷化工企业，同时致力于磷酸铁和磷酸铁锂的生产和研发 3、云南锗业：1、公司作为磷化铟衬底龙头，产能为15万片/年（2—4英寸）；2、公司“空间太阳能电池用锗晶片建设项目”2025年末将形成年产125万片产能，最终达250万片，锗晶片主要用于空间卫星、空间站等深空设备的空间卫星电池，直接配套商业航天需求 4、天地源：立足西安的房地产开发商 5、雅克科技：1、公司子公司成都科美特专注于含氟类特种气体的研产销，主要产品为六氟化硫和四氟化碳，目前为合肥长鑫供应含氟类特种气体；2、公司向SK海力士、三星电子等提供逻辑芯片，海力士占全球HBM市场80%份额 6、红 宝 丽：公司主要从事环氧丙烷衍生品，一异丙醇胺可用于电子化学品之光刻胶清洗剂，也是近年来公司在国内市场重点拓展的应用领域之一 7、昊华科技：公司是国内氟化工龙头，所属昊华气体是国内特种气体行业内的技术领先企业，拥有国家重要的特种气体研究生产基地，主要产品有三氟化氮、四氟化碳、六氟化硫、六氟化钨、六氟丙烷、硒化氢、硫化氢、溴化氢等，总产能达万吨级，部分产品国内市场占有率高达60%，产品主要应用于集成电路、平板显示和太阳能光伏等制造领域 8、新亚强：公司专业从事有机硅精细化学品的研产销，配套用于平板显示、电子、半导体、芯片等相关领域的电子级六甲基二硅氮烷产品，已向国内多家半导体客户提供产品服务，并在部分主要应用端实现进口产品的替代 9、东安动力：兵器装备集团旗下，公司为拥有发动机、新能源增程动力系统、传动系统三大平台，提供新能源动力传动系统一体化解决方案 10、康强电子：公司主营引线框架、键合丝等半导体封装材料 11、万润科技：公司大股东为长江产业投资集团有限公司，子公司万润半导体主要从事存储器 12、旭光电子：1、氮化铝陶瓷以其导热性以及绝缘性等优势逐渐成为AI硬件的刚需材料，公司作为国内陶瓷上游高端氮化铝产能第一，已切入头部光模块和HBM客户；2、公司...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">国城矿业 / topic exa_556f14db10552b66</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-1.0">confidence: 1.0</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-13">recall: 13</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>urban-mining.com.cn</span>
+        <a href="https://urban-mining.com.cn/" target="_blank" rel="noreferrer">山东城矿环保集团</a>
+      </div>
+    
+        <p class="first-line">山东城矿环保集团</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">国城矿业作为锂矿弹性标的，核心关注党坝锂矿进展及碳酸锂价格波动。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">检索结果为“山东城矿环保集团”的域名售卖及公司基本信息，涉及互联网服务与域名交易。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息与上市公司“国城矿业（000688.SZ）”无任何业务、股权或产业关联，属于搜索噪声。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">主体识别错误。该信息指向一家名为“山东城矿环保”的无关企业，且内容为域名售卖，对国城矿业的投资逻辑无任何边际影响。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>山东城矿环保集团 # 山东城矿环保集团 山东城矿环保集团. ## Company Details - Homepage: urban-mining.com.cn - Aliases: 山东城矿环保集团 - LinkedIn: linkedin.com/company/%E5%B1%B1%E4%B8%9C%E5%9F%8E%E7%9F%BF%E7%8E%AF%E4%BF%9D%E9%9B%86%E5%9B%A2 - Emails: support@goldenname.com - Phone: 2726103981 ## Workforce - Employees: 9 - Talent Sources: Red Collar (1) - Alumni Go To: 青岛天翼浩仁企业管理咨询有限公司 (1) ## Categories internet services, buy now, sale, listing price, domain name, cny 499.00 https://urban-mining.com.cn/</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">快克智能 / topic exa_202721e866a47999</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-1.0">confidence: 1.0</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-13">recall: 13</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>ifelift.com</span>
+        <a href="https://ifelift.com/" target="_blank" rel="noreferrer">快意电梯股份有限公司</a>
+      </div>
+    
+        <p class="first-line">快意电梯股份有限公司</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">快克智能是国产先进封装设备（TCB/光模块焊接）的核心标的，被视为“国产ASMPT”。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">该信息为“快意电梯股份有限公司”的公司简介及招聘信息。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息属于同名/近名干扰项，与快克智能（603203.SH）的半导体设备业务完全无关。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">主体识别错误。原文信息指向“快意电梯”，而非目标标的“快克智能”，属于无效干扰信息。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>快意电梯股份有限公司 # 快意电梯股份有限公司 快意电梯股份有限公司 is a Appliances, Electrical, and Electronics Manufacturing company. IFE Elevators Co., LTD. is an elevator supplier that specializes in the design, manufacturing, installation, and maintenance of types of elevators and escalators and moving walks for commercial and residential buildings. 快意电梯股份有限公司 employs 19 people (+1.8% YoY, +3 people). Headquartered in China. ## About 快意电梯股份有限公司 is an electrical/electronic manufacturing company based out of 东莞市清溪镇谢坑村金龙工业区, 东莞市, 广东省, China. ## Company Details - Industry: Appliances, Electrical, and Electronics Manufacturing - Homepage: ifelift.com - Aliases: 快意电梯股份有限公司 - LinkedIn: linkedin.com/company/%E5%BF%AB%E6%84%8F%E7%94%B5%E6%A2%AF%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8 - Linkedin Followers: 136 (Yearly: +3.0%) - Emails: info@ifelift.com ## Workforce - Employees: 19 - Yearly Growth: +1.8% - Key E...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">快克智能 / topic exa_4e06b8024e718a9c</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-1.0">confidence: 1.0</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-13">recall: 13</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>www.marketscreener.com</span>
+        <a href="https://www.marketscreener.com/news/fortescue-new-agreements-for-pkkp-and-fortescue-ce7f5cd8de8ff020" target="_blank" rel="noreferrer">Fortescue : New agreements for PKKP and Fortescue | MarketScreener</a>
+      </div>
+    
+        <p class="first-line">Fortescue : New agreements for PKKP and Fortescue | MarketScreener</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">快克智能定位为国产ASMPT，核心逻辑在于先进封装TCB设备、光模块设备及功率半导体设备的放量预期。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">该信息关于澳大利亚矿业巨头Fortescue与原住民群体PKKP签署关于铁矿石开采、脱碳活动及采矿设备租赁的新协议。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息涉及的是矿业开采与重型机械租赁，与快克智能所属的半导体微组装及先进封装设备行业完全无关。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">无</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">主体不匹配。原文讨论的是澳洲矿业公司Fortescue的ESG及矿山设备协议，与半导体设备厂商快克智能无关，属于搜索噪声。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>Fortescue : New agreements for PKKP and Fortescue | MarketScreener Published on [...] 12 June 2026 New agreements for PKKP and Fortescue Puutu Kunti Kurrama and Pinikura (PKKP) people have approved new agreements with Fortescue, which will give the Traditional Owners a much greater say over how mining happens on Country while creating new opportunities for economic participation and business development. [...] Puutu Kunti Kurrama and Pinikura (PKKP) people have approved new agreements with iron ore miner and green energy and technology company, Fortescue, which will give the Traditional Owners a much greater say over how mining happens on Country while creating new opportunities for economic participation and business development. [...] In addition to the extensive protections to Country, the new Native Title Agreement between Fortescue and the PKKP Aboriginal Corporation includes an agr...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">澜起科技 / topic exa_bc69e6504eae1d8a</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-1.0">confidence: 1.0</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-16">recall: 16</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>marketwatch.com</span>
+        <a href="https://marketwatch.com/" target="_blank" rel="noreferrer">MarketWatch</a>
+      </div>
+    
+        <p class="first-line">MarketWatch</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">澜起科技受益于Agentic AI驱动的CPU需求上行及DDR5/MRCD/MDB渗透率提升。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">提供的MarketWatch抓取内容主要涉及美联储主席就职、SpaceX IPO、个人理财（HSA/TIPS）及音乐行业CEO对AI的泛泛谈论。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。抓取内容完全未提及澜起科技、半导体产业链、服务器硬件或相关技术变量。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body"></div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">噪音信息。内容涉及宏观政治、航天IPO及个人理财，与澜起科技的业务、产品及行业趋势完全无关。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>MarketWatch ## Company Updates [...] - [...] on Friday appeared to give some [...] Chair Kevin Warsh [...] as the two appeared together at the White House for his swearing-in ceremony [...] ... (10 [...] have “AI, Actual Intelligence [...] ⁠ ⁠ During the ceremo [...] &#x27;ve been meaning to do before all those [...] travel plans? You&#x27;ll [...] a little bit more than [...] change, if you do it soon. You&#x27;ll po [...] - Talking about money can be intimidating — [...] on a first date [...] Yet ignoring the balance sheet can be a mistake [...] 78% of Americans now consider certain types of debt to be a deal-breaker when ... [...] - [2026-05-21] - Big Machine Records CEO Scott Borchetta countered college graduates who booed when he discussed artificial intelligence during his commencement speech at Middle Tennessee State University on May 9.... (2 reactions) - SpaceX on Wednesday publicly filed its...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">国城矿业 / topic exa_78328ef6bcc68def</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-0.95">confidence: 0.95</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-13">recall: 13</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>www.marketscreener.com</span>
+        <a href="https://www.marketscreener.com/news/fortescue-new-agreements-for-pkkp-and-fortescue-ce7f5cd8de8ff020" target="_blank" rel="noreferrer">Fortescue : New agreements for PKKP and Fortescue | MarketScreener</a>
+      </div>
+    
+        <p class="first-line">Fortescue : New agreements for PKKP and Fortescue | MarketScreener</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">国城矿业作为国内锂矿弹性标的，核心逻辑在于党坝锂矿资源价值及碳酸锂价格回升预期。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">澳洲铁矿石巨头Fortescue与当地原住民PKKP达成新的土地准入与共管协议，涉及采矿权、脱碳活动及设备租赁合作。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息属于海外铁矿石巨头与原住民的社区关系治理，与国城矿业的国内锂矿及铅锌银业务无直接或间接的边际影响。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">海外矿山监管成本</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">海外矿业社区协议 -&gt; 行业普遍监管成本预期 -&gt; 对国内矿企无直接传导。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">该信息属于海外特定公司的ESG及社区关系进展，不涉及锂矿供需、价格或国城矿业的具体经营变量，无法构成边际变化。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>Fortescue : New agreements for PKKP and Fortescue | MarketScreener # Fortescue : New agreements for PKKP and Fortescue [...] Published on 06/11/2026 at 08:55 pm EDT [...] 12 June 2026 New agreements for PKKP and Fortescue Puutu Kunti Kurrama and Pinikura (PKKP) people have approved new agreements with Fortescue, which will give the Traditional Owners a much greater say over how mining happens on Country while creating new opportunities for economic participation and business development. [...] Puutu Kunti Kurrama and Pinikura (PKKP) people have approved new agreements with iron ore miner and green energy and technology company, Fortescue, which will give the Traditional Owners a much greater say over how mining happens on Country while creating new opportunities for economic participation and business development. [...] Sandra Hayes, a Puutu Kunti [...] and Chairperson of the PKKP Aborig...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">澜起科技 / topic exa_d455eb0bd52bf41d</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-medium">evidence: medium</span>
+              <span class="badge badge-0.95">confidence: 0.95</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-16">recall: 16</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>wccftech.com</span>
+        <a href="https://wccftech.com/asus-and-msi-finally-bring-amds-expo-ultra-low-latency-to-600-series-boards-closing-the-gap-with-am5s-800-lineup/" target="_blank" rel="noreferrer">ASUS and MSI Finally Bring AMD&#x27;s EXPO Ultra Low Latency To 600-Series Boards, Closing The Gap With AM5&#x27;s 800 Lineup</a>
+      </div>
+    
+        <p class="first-line">ASUS and MSI Finally Bring AMD&#x27;s EXPO Ultra Low Latency To 600-Series Boards, Closing The Gap With AM5&#x27;s 800 Lineup</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">澜起科技的核心增长逻辑在于AI服务器驱动的DDR5渗透率提升及MRCD/MDB、PCIe Retimer等高速接口芯片的需求爆发。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">华硕和微星通过BIOS更新，将AMD的EXPO Ultra Low Latency (ULL) 技术下放到600系列主板，旨在提升消费级DDR5内存的超频性能和游戏表现。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息属于消费级PC主板的软件优化，不涉及服务器端接口芯片的规格升级、订单变化或技术路径演进。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">DDR5渗透率</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">消费级主板BIOS更新 -&gt; 提升DIY玩家DDR5超频体验 -&gt; 对澜起科技所属的服务器级接口芯片市场无直接传导。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">该信息聚焦于消费级PC主板的BIOS更新和内存超频优化，不影响服务器内存接口芯片（RCD/DB）的竞争格局、技术标准或市场需求，不构成对澜起科技基石认知的边际变化。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>ASUS and MSI Finally Bring AMD&#x27;s EXPO Ultra Low Latency To 600-Series Boards, Closing The Gap With AM5&#x27;s 800 Lineup ASUS and MSI Finally Bring AMD&#x27;s EXPO Ultra Low Latency To 600-Series Boards, Closing The Gap With AM5&#x27;s 800 Lineup [...] # ASUS and MSI Finally Bring AMD’s EXPO Ultra Low Latency To 600-Series Boards, Closing The Gap With AM5’s 800 Lineup [...] The 600-series motherboards have finally received support for AMD ULL, allowing better memory optimizations than ever. [...] ## 600 Series Motherboards Finally Receive New BIOS Updates to Support AMD EXPO Ultra Low Latency [...] AMD introduced the EXPO Ultra Low Latency or ULL at the Computex, bringing more optimizations for the DDR5 memory on its AM5 platform. Built on the existing EXPO technology, ULL is promised by AMD to bring automatic memory overclocking that makes it convenient for beginners to enhance system performance with...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">澜起科技 / topic exa_e46886e919335b23</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-0.95">confidence: 0.95</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-17">recall: 17</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>www.marketscreener.com</span>
+        <a href="https://www.marketscreener.com/news/rising-agentic-ai-workloads-expected-to-boost-demand-for-cpus-bofa-says-ce7f5cd8da8ff624" target="_blank" rel="noreferrer">Rising Agentic AI Workloads Expected to Boost Demand for CPUs, BofA Says | MarketScreener</a>
+      </div>
+    
+        <p class="first-line">Rising Agentic AI Workloads Expected to Boost Demand for CPUs, BofA Says | MarketScreener</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">Agentic AI工作负载将显著提升对CPU的需求，从而带动澜起科技内存接口芯片（MRCD/MDB）及PCIe Retimer的增长。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">美银（BofA）报告指出Agentic AI工作负载预计将提振CPU需求。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息已包含在 memory_recent_events 中（2026-06-11记录），本次输入为同一事件的重复推送，未提供更细化的数据或产业链验证。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">AI服务器CPU需求; 内存接口芯片出货量</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">Agentic AI -&gt; 复杂逻辑推理需求增加 -&gt; 服务器CPU负载提升 -&gt; 内存带宽及接口芯片需求增加 -&gt; 澜起科技受益。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">该信息与 memory_recent_events 中的记录完全重复，不构成新的边际变化。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>Rising Agentic AI Workloads Expected to Boost Demand for CPUs, BofA Says | MarketScreener Rising Agentic AI Workloads Expected to Boost Demand for CPUs, BofA Says | MarketScreener [...] 2 | MT [...] --- | --- [...] | 5h | Nvidia begins Vera CPU sales pitch to Chinese clients, sources say | RE | [...] # Rising Agentic AI Workloads Expected to Boost Demand for CPUs, BofA Says [...] Published on 06/11/2026 at 10:52 am EDT [...] ### Latest news about Intel Corporation [...] | 2h | 17 Depositary Receipts on US, Hong Kong Securities to Start Trading in Thailand on June 12 | MT | | --- | --- | --- | | 5h | Nvidia begins Vera CPU sales pitch to Chinese clients, sources say | RE | | 7h | Asian Chip Stocks Rebound After Roller Coaster Week | DJ | | 11h | Nvidia hires veteran lobbyist Bruce Andrews to head government affairs | RE | | 07:31pm | Nvidia Hires Former Intel Lobbyist Bruce Andrews to Hea...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">东山精密 / topic 111</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-0.9">confidence: 0.9</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-medium">match: medium</span>
+              <span class="badge badge-21">recall: 21</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">【天风电子】智立方：存储大厂集中扩产，两款设备精准切入DRAM/NAND供应链</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">东山精密作为AI光通信与PCB核心标的，核心逻辑在于1.6T光模块驱动的mSAP工艺普及及索尔思光芯片协同。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">智立方在存储设备（分选机、键合机）取得突破，并提及光芯片设备绑定海外龙头扩产及消费电子业务稳健。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息主体为智立方，虽提及光芯片和苹果链，但属于行业共性描述，未涉及东山精密的订单、份额或技术边际变化。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">光芯片布局; 苹果链份额</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">智立方作为设备供应商，其光芯片设备扩产虽侧面验证行业景气，但无法直接传导至东山精密的盈利或估值逻辑。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">信息主体为智立方（设备端），对东山精密（产品端）不构成边际影响；关于光芯片和苹果链的描述属于泛泛而谈，无新增数据或事实。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>【天风电子】智立方：存储大厂集中扩产，两款设备精准切入DRAM/NAND供应链 #行业逻辑：存储周期上行+国产替代加速-后道设备进入紧缺期 AI驱动存储需求高增，2025-2026年全球存储进入强景气周期。长江存储、长鑫存储全面开启扩产，产能在未来几年集中释放。高端半导体设备海外供给受限、交付周期拉长，而国内高端分选机/倒装键合设备国产化率不足10%，供需缺口显著，国产替代窗口明确。 #公司逻辑：两大核心设备完成商业化验证-切入DRAM/NAND核心链 公司精准卡位存储后道高价值设备，两款高端设备已完成技术突破与商业化推进，替代空间广阔： - 高端分选机（行业单台价格超200万元）：精度/稳定性达行业标准，有望导入国内核心DRAM供应链，填补国内高端存储分选空白。 - 高端倒装键合设备（行业单台超300万元）：今年已公开展览，预计加速导入高端NAND封测环节，打破海外垄断，适配先进封装趋势。 #四大业务协同发力：长期估值支撑坚实# 光芯片设备绑定海外龙头扩产周期，25-27年有望实现数倍级高增；纳米级精密运动平台已切入中科飞测，高盈利属性突出；半导体封测设备批量出货，成长空间持续打开；消费电子业务绑定苹果链，经营基本面稳健。四大板块预计市值350亿，成长逻辑清晰明确。 天风电子团队 李双亮/冯浩凡</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">东山精密 / topic 85</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-0.9">confidence: 0.9</span>
+              <span class="badge badge-ultramarinus_txt_short">source: ultramarinus_txt_short</span>
+              <span class="badge badge-medium">match: medium</span>
+              <span class="badge badge-25">recall: 25</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>ultramarinus_txt_short</span>
+        <span></span>
+        
+      </div>
+    
+        <p class="first-line">【光链催化速评】</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">东山精密被视为AI光通信与PCB核心标的，逻辑在于1.6T/3.2T驱动的mSAP工艺普及及索尔思光芯片协同。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">炬光科技获得国际大厂技术授权，以及云南锗业、长光华芯、光库科技等光通信上游环节的行业地位复述。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息属于行业综述和竞品/关联公司的常规利好复述，未提及东山精密及其核心产品（PCB/FPC）或其控股的索尔思的具体边际变化。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">AI光模块需求</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">行业景气度提升 -&gt; 光通信产业链受益 -&gt; 东山精密（PCB/光模块组件）潜在受益，但链条过长且无新增订单/份额证据。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">该信息为行业泛泛综述，主要聚焦于炬光科技及光芯片上游材料/器件，对东山精密不构成边际增量，未提供关于PCB份额、mSAP进展或索尔思订单的新证据。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>【光链催化速评】 昨晚炬光科技重磅公告落地，全资子公司拿下国际头部半导体大厂 1300 万美元技术授权合作，后续还将持续收取分成。 这单合作意义远超短期业绩，代表国产微纳光学、CPO 光学耦合技术正式获得全球顶级厂商认可，国产光电技术成功出海。当下 AI 算力中心持续大规模扩容，800G/1.6T 高速光模块加速渗透，CPO 更是下一代光互联的核心方向，行业景气度全面抬升，整条光通信产业链逻辑再度强化。 1️⃣云南锗业：磷化铟衬底绝对龙头。磷化铟是高端光芯片不可或缺的核心基材，也是行业上游卡脖子环节。随着高速光模块迭代提速，光芯片需求爆发式增长，上游材料持续紧俏，公司产能深度绑定头部产业客户，是整个光产业链自主可控的根基。 2️⃣长光华芯：国内稀缺光芯片 IDM 标杆。长期以来高端通信光芯片高度依赖进口，是产业链最大短板。公司实现从外延、流片到封测全流程量产，多款高速光芯片完成国产替代，直接补齐算力光互联的核心芯片缺口。 3️⃣光库科技：薄膜铌酸锂调制器核心厂商。1.6T、3.2T 超高速光模块已是算力组网主流趋势，而铌酸锂调制器是这类高端模块的标配核心器件，技术壁垒极高、全球产能稀缺，行业持续迭代不断放大公司稀缺价值。 4️⃣ 天孚通信：光器件加 CPO 光引擎双龙头。目前 CPO 正从技术研发转向规模化落地，精密光学耦合、光引擎是 CPO 方案的关键组件，公司技术位居全球第一梯队，深度绑定海外算力巨头，充分吃到 CPO 产业化红利。 5️⃣联特科技：高速光模块弹性先锋。光模块是 AI 服务器互联的核心硬件载体，全球云厂商、算力中心持续扩产，公司 800G 产品稳定出货，1.6T 新品抢先切入海外大客户供应链，在手订单饱满，业绩兑现能力强。 总结：AI 算力爆发、技术迭代、国产替代三重逻辑共振，光通信全链路景气上行，主线确定性充足，重点关注以上核心品种。</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">东方钽业 / topic exa_602406d8cf12d424</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-0.9">confidence: 0.9</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-13">recall: 13</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>www.marketscreener.com</span>
+        <a href="https://www.marketscreener.com/news/spacex-ipo-frenzy-builds-as-analysts-warn-of-volatility-ce7f5cd8dd80f72d" target="_blank" rel="noreferrer">SpaceX IPO Frenzy Builds as Analysts Warn of Volatility | MarketScreener</a>
+      </div>
+    
+        <p class="first-line">SpaceX IPO Frenzy Builds as Analysts Warn of Volatility | MarketScreener</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">SpaceX 启动大规模 IPO 将强化商业航天对钽铌材料的长期需求逻辑。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">SpaceX IPO 的具体定价（135美元/股）、募资规模（750亿美元）以及市场对波动性的担忧。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息仅是对 SpaceX IPO 财务细节的补充，未提供任何关于航天器产量、技术路径变更或对钽铌材料采购量的新增指引。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">估值逻辑</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">SpaceX IPO -&gt; 商业航天板块热度 -&gt; 航天级钽铌材料需求预期。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">该信息属于已认知事件（SpaceX IPO）的金融市场细节补充（定价、募资额），不涉及产业端、订单端或技术端的边际变化，无法传导至标的盈利预期或核心投资假设的改变。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>SpaceX IPO Frenzy Builds as Analysts Warn of Volatility | MarketScreener # SpaceX IPO Frenzy Builds as Analysts Warn of Volatility [...] Published on 06/11/2026 at 01:42 pm EDT [...] ### Latest news about Microsoft Corporation [...] | 07:28pm | Ex-Andreessen Horowitz Partner Criticizes VC Push Against AI Regulation | MT | | --- | --- | --- | | Jun. 11 | SpaceX by the numbers: Six charts map businesses driving the largest ever IPO | RE | | Jun. 11 | Elon Musk&#x27;s SpaceX kicks off mega IPO wave with $75 billion haul | RE | | Jun. 11 | Musk&#x27;s SpaceX prices record $75 billion IPO at $135 a share | RE | | Jun. 11 | States challenge Nasdaq, FTSE Russell for fast-tracking SpaceX | RE | | Jun. 11 | EU deepens Brazil ties, seeks less reliance on US tech | RE | | Jun. 11 | Crypto exchanges cash in on SpaceX frenzy with pre-IPO derivatives | RE | | Jun. 11 | OpenAI Acquires Ona to Strengthen Its Code...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">澜起科技 / topic exa_23bf498c42646d59</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-0.9">confidence: 0.9</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-16">recall: 16</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>www.prnewswire.com</span>
+        <a href="https://www.prnewswire.com/apac/zh/news-releases/-computex-2026--40--ai-302797815.html" target="_blank" rel="noreferrer">技嘉 COMPUTEX 2026 展現 40 年創新里程碑 AI、電競與設計實力獲國際肯定</a>
+      </div>
+    
+        <p class="first-line">技嘉 COMPUTEX 2026 展現 40 年創新里程碑 AI、電競與設計實力獲國際肯定</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">澜起科技受益于AI服务器及高性能PC对DDR5、MRCD/MDB及高速接口芯片的需求增长，特别是Agentic AI驱动的算力结构性变革。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">技嘉在COMPUTEX 2026展示了采用资料中心级供电和散热技术的X870E主板及RTX 5090 AI BOX等消费级/准专业级AI硬件。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无实质边际差异。该信息仅是品牌公关稿，侧重于散热设计和外观美学，未提及内存接口、CXL或具体芯片配套的规格升级数据。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">DDR5渗透率</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">技嘉高性能主板 -&gt; 可能增加对高质量DDR5内存的支持 -&gt; 间接带动内存接口芯片需求（但链条过长且缺乏定量信息）。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">该信息属于品牌宣传性质的展会总结，缺乏技术参数、订单增量或供应链变动的实质证据。虽然提到了“资料中心级”设计下沉到PC，但对澜起科技的核心变量（如MRCD/MDB渗透率、PCIe Retimer份额）没有提供任何新增的边际指引。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>技嘉 COMPUTEX 2026 展現 40 年創新里程碑 AI、電競與設計實力獲國際肯定 台北2026年6月12日 /美通社/ -- 全球電腦領導品牌技嘉科技以 40 週年主題「ENTER INFINITY」參展 COMPUTEX 2026，透過 AI 運算、電競應用、產品設計與使用體驗等創新成果，展現品牌四十年來持續推動科技創新與智慧運算發展的實力。展出期間，多項產品獲得國際媒體與產業機構肯定，並榮獲 Best of COMPUTEX、Editor&#x27;s Choice 等多項獎項。 [...] 本次展出焦點之一為 X870E AORUS INFINITY NEXT 主機板，結合航太科技與資料中心級工程設計、先進散熱技術與獨特美學風格，獲得國際媒體廣泛關注。該產品採用火箭推進器等級散熱材料，搭配透過 3D 金屬列印技術實現的 AI Gyroid 散熱結構，可提升最高 44% 的散熱表面積，並整合低軌衛星與資料中心級 Quad OptiMOS 技術，搭載 64 相供電設計，可提供高達 5,120 安培總電流輸出。Tom&#x27;s Hardware 更評價其為「結合前所未見的太空級散熱工程與獨樹一幟的設計美學」。同時，技嘉也推出完整的 INFINITY 系列產品，涵蓋主機板、顯示卡、電競周邊與機殼，將 ENTER INFINITY 的設計理念延伸至整個 PC 生態系。 [...] 技嘉亦展示 AI 技術與電競應用如何在產品生態系中深度融合。從 AI TOP 解決方案、AI PC 到獲獎的 AORUS GeForce RTX™ 5090 AI BOX，完整展現從日常生產力應用到進階 AI 開發工作流程的地端 AI 運算能力。榮獲 COMPUTEX 2026 Best Choice Award 的 AORUS MASTER 16 電競筆電，則展現技嘉在 AI 與高效能電競體驗的持續投入。此外，技嘉推出全球首款 27 吋 5K 多模式 Mini LED 電競螢幕 FM275K16P，進一步鞏固其在次世代顯示技術領域的領導地位。 [...] 除了效能與 AI 創新之外，設計美學同樣是本次...</p>
+          </details>
+        
+      </article>
+    
+
+      <article class="item item-filter">
+        <header class="item-head">
+          <div>
+            <div class="item-title">澜起科技 / topic exa_e4436fb2cb6a250a</div>
+            <div class="item-meta">
+              <span class="badge badge-neutral">direction: neutral</span>
+              <span class="badge badge-weak">evidence: weak</span>
+              <span class="badge badge-0.9">confidence: 0.9</span>
+              <span class="badge badge-exa_search">source: exa_search</span>
+              <span class="badge badge-exa_semantic">match: exa_semantic</span>
+              <span class="badge badge-14">recall: 14</span>
+            </div>
+          </div>
+          <div class="priority">FILTER</div>
+        </header>
+        
+      <div class="source-line">
+        <span>exa_search</span>
+        <span>www.datacenterknowledge.com</span>
+        <a href="https://www.datacenterknowledge.com/energy-power-supply/the-overlooked-reason-ai-data-centers-use-so-much-power" target="_blank" rel="noreferrer">The Overlooked Reason AI Data Centers Use So Much Power</a>
+      </div>
+    
+        <p class="first-line">The Overlooked Reason AI Data Centers Use So Much Power</p>
+        <div class="grid">
+          <div class="field">
+            <div class="field-label">基石认知映射</div>
+            <div class="field-body">Agentic AI及多模态处理将驱动CPU需求及配套内存带宽（MRCD/MDB、PCIe Retimer）持续上行。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">新增信息</div>
+            <div class="field-body">数据中心通过运行次级负载（Secondary Workloads）来平滑GPU闲置时的电力波动，这些负载会竞争内存带宽和热冗余。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">边际变化</div>
+            <div class="field-body">无差异。该信息主要讨论数据中心电力管理策略，虽提及内存带宽竞争，但属于通用运维常识，未涉及澜起科技核心产品的需求增量或技术演进。</div>
+          </div>
+          <div class="field">
+            <div class="field-label">影响变量</div>
+            <div class="field-body">内存带宽需求</div>
+          </div>
+          <div class="field">
+            <div class="field-label">传导链条</div>
+            <div class="field-body">数据中心电力平滑策略 -&gt; 增加次级负载 -&gt; 潜在增加内存带宽占用 -&gt; 理论上影响接口芯片需求（但极其间接且非边际变化）。</div>
+          </div>
+          <div class="field field-wide">
+            <div class="field-label">建议动作</div>
+            <div class="field-body">过滤</div>
+          </div>
+          
+          <div class="field">
+            <div class="field-label">过滤原因</div>
+            <div class="field-body">该信息属于数据中心基础设施运维层面的泛泛讨论，重点在于电力功耗管理，而非芯片层面的技术更迭、订单变化或市场份额移动，对澜起科技的投资假设不构成边际影响。</div>
+          </div>
+        
+        </div>
+        
+          <details class="source">
+            <summary>原文片段</summary>
+            <p>The Overlooked Reason AI Data Centers Use So Much Power Scrutiny over the power consumption of [...] , utilities, and tech companies are trying [...] One of the most common ways data center operators manage these fluctuations is by running secondary workloads whenever GPUs [...] be idle. These workloads are not part of the [...] exist to prevent power demand from dropping too sharply when GPUs are idle. They run just long enough to fill the brief dips in power usage, then yield instantly [...] example, this process is guided by a millisecond-scale“GPU heartbeat,” which continuously measures GPU activity and triggers secondary workloads with near-instant timing. [...] Productive workloads. In some cases, operators use productive secondary workloads -- tasks that need to run eventually and can take advantage of idle GPU cycles. However, productive secondary workloads compete with the [...]...</p>
+          </details>
+        
+      </article>
+    </div>
+          </details>
+        
+    </div>
+  </main>
+</body>
+</html>

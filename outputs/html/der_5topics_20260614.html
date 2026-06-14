@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DER 5 Topics · 2026-06-14</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --panel: #ffffff;
+      --text: #111827;
+      --muted: #667085;
+      --line: #d8dee8;
+      --blue: #175cd3;
+      --blue-bg: #eff6ff;
+      --amber: #b54708;
+      --amber-bg: #fff7ed;
+      --green: #067647;
+      --green-bg: #ecfdf3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.58;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 28px 22px 54px; }
+    header.top {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-end;
+    }
+    h1 { margin: 0; font-size: 28px; letter-spacing: 0; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .summary {
+      min-width: 280px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .metric { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+    .metric b { display: block; font-size: 22px; }
+    .metric span { color: var(--muted); font-size: 12px; }
+    .topic { margin: 28px 0 34px; }
+    .topic-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+    h2 { margin: 0; font-size: 24px; }
+    .topic-sub { color: var(--muted); margin-top: 3px; }
+    .source-count { display: flex; gap: 8px; flex-wrap: wrap; }
+    .source-count span { background: var(--green-bg); color: var(--green); border: 1px solid #abefc6; border-radius: 999px; padding: 4px 10px; font-size: 13px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+    .panel.emphasis { border-left: 4px solid var(--blue); }
+    h3 { margin: 0 0 10px; font-size: 16px; }
+    p { margin: 0; }
+    .grid.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill { border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; background: #f8fafc; font-size: 13px; }
+    .pill.blue { color: var(--blue); background: var(--blue-bg); border-color: #b2ddff; }
+    .pill.amber { color: var(--amber); background: var(--amber-bg); border-color: #fedf89; }
+    .sources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .source-card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: #fbfcfe; }
+    .source-card.exa { border-left: 3px solid var(--green); }
+    .source-card.ultra { border-left: 3px solid var(--blue); }
+    .source-title { font-weight: 650; margin-bottom: 4px; }
+    .source-title a { color: var(--blue); text-decoration: none; }
+    .source-meta { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+    .source-card p { font-size: 13.5px; color: #344054; }
+    .preline { white-space: pre-line; }
+    .empty { color: var(--muted); }
+    @media (max-width: 820px) {
+      header.top { display: block; }
+      .summary { margin-top: 14px; min-width: 0; }
+      .grid.two, .sources { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>Daily Edge Radar · 5 个新增主题</h1>
+        <div class="subtitle">截止日期: 2026-06-14 · generated_at: 2026-06-14 12:15:02 · source digest: 765ebe3658d0</div>
+        <div class="subtitle">范围限定: 煤炭、厄尔尼诺、美联储、锂矿、储能。Exa 外部公开信息作为高权重信息源，ultramarinus chunks 用于辅助验证。</div>
+      </div>
+      <div class="summary">
+        <div class="metric"><b>5</b><span>主题</span></div>
+        <div class="metric"><b>34</b><span>Exa 结果</span></div>
+        <div class="metric"><b>35</b><span>云端 chunks</span></div>
+      </div>
+    </header>
+    
+    <section class="topic">
+      <div class="topic-head">
+        <div>
+          <h2>煤炭</h2>
+          <div class="topic-sub">煤炭/大宗商品 / 动力煤/焦煤/焦炭</div>
+        </div>
+        <div class="source-count">
+          <span>Exa 7</span>
+          <span>Chunks 7</span>
+        </div>
+      </div>
+
+      <div class="panel emphasis">
+        <h3>当前基石认知</h3>
+        <p>云端ultramarinus近期显示煤炭板块的核心矛盾从海外油价/地缘扰动逐步切换到国内供给收缩、强安监和旺季需求。动力煤关注迎峰度夏、港口库存和陕西保供对现货资源的影响；焦煤关注山西矿难后安监持续性、蒙煤扰动、铁水高位和焦炭多轮提涨能否向上游传导。当前核心判断是旺季供需矛盾仍可能强化，焦煤相对动力煤更具价格弹性；主要反证信号是保供增量超预期、港口库存从结构性累库转为真实宽松、钢厂利润恶化导致铁水下行或焦炭提涨失败。</p>
+      </div>
+
+      <div class="grid two">
+        <div class="panel">
+          <h3>核心变量</h3>
+          <div class="pills"><span class="pill blue">安监强度</span><span class="pill blue">迎峰度夏需求</span><span class="pill blue">港口库存结构</span><span class="pill blue">长协执行比例</span><span class="pill blue">现货资源紧缺度</span><span class="pill blue">焦炭提涨轮次</span><span class="pill blue">钢厂现金利润</span><span class="pill blue">铁水产量</span><span class="pill blue">进口煤到港</span><span class="pill blue">陕西保供增量</span></div>
+        </div>
+        <div class="panel">
+          <h3>事件触发词</h3>
+          <div class="pills"><span class="pill amber">矿难</span><span class="pill amber">安全检查</span><span class="pill amber">保供</span><span class="pill amber">增产</span><span class="pill amber">限产</span><span class="pill amber">迎峰度夏</span><span class="pill amber">港口累库</span><span class="pill amber">焦炭提涨</span><span class="pill amber">蒙煤交割</span><span class="pill amber">澳煤扰动</span><span class="pill amber">铁水高位</span><span class="pill amber">地缘能源冲击</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>产品/主题关键词</h3>
+        <div class="pills"><span class="pill ">动力煤</span><span class="pill ">焦煤</span><span class="pill ">炼焦煤</span><span class="pill ">焦炭</span><span class="pill ">秦皇岛港煤价</span><span class="pill ">CCI指数</span><span class="pill ">坑口价</span><span class="pill ">长协煤</span><span class="pill ">蒙煤</span><span class="pill ">澳煤</span><span class="pill ">铁水</span></div>
+      </div>
+
+      <div class="panel">
+        <h3>Exa 外部公开信息（高权重）</h3>
+        <div class="sources">
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://discoveryalert.com.au/china-coking-coal-safety-shutdowns-global-prices-2026/" target="_blank" rel="noreferrer">China Coking Coal Safety Shutdowns: 2026 Impact</a></div>
+        <div class="source-meta">2026-06-08T00:00:00.000Z · discoveryalert.com.au · Exa</div>
+        <p>China Coking Coal Safety Shutdowns: 2026 Impact # China Coking Coal Safety Shutdowns and Their 2026 Global Market Impact BY MUFLIH HIDAYAT ON JUNE 8, 2026 ## The Hidden Mechanics of China&#x27;s Coking Coal Market and Why Safety Shutdowns Move Global Prices Commodity markets are rarely disrupted by a single event in isolation. More often, a visible trigger exposes a structural vulnerability that was already present, accelerating a price response that the underlying system had been primed to deliver. The 2026 wave of Chi...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.bigmint.co/insights/detail/china-stricter-safety-checks-re-suspend-coking-coal-mines-in-shanxi-759390" target="_blank" rel="noreferrer">China: Stricter safety checks re-suspend coking coal mines in Shanxi | BigMint</a></div>
+        <div class="source-meta">2026-06-12T00:00:00.000Z · www.bigmint.co · Exa</div>
+        <p>China: Stricter safety checks re-suspend coking coal mines in Shanxi | BigMint Go to List # China: Stricter safety checks re-suspend coking coal mines in Shanxi ## ... Coking By 4 Reads 12 Jun 2026, 12:01 IST Mysteel Global: In Shanxi, China&#x27;s top coal-producing province, some coking coal mines suspended operations again on 11 June after only a few days of resumption, underscoring the uneven pace of coal supply recovery as Beijing&#x27;s recent crackdown on illegal mining activities continued to reverberate through the...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://discoveryalert.com.au/coking-coal-supply-shock-shanxi-safety-crackdown-2026/" target="_blank" rel="noreferrer">Chinese Coking Coal Supply Crisis: Shanxi Shock</a></div>
+        <div class="source-meta">2026-06-01T00:00:00.000Z · discoveryalert.com.au · Exa</div>
+        <p>Chinese Coking Coal Supply Crisis: Shanxi Shock # Chinese Coking Coal Supply Concerns Following Shanxi Mine Disaster BY MUFLIH HIDAYAT ON JUNE 2, 2026 ## The Recurring Anatomy of a Coal Supply Shock Commodity markets rarely move in straight lines, and nowhere is this truer than in metallurgical coal. Historically, the single most reliable trigger for sudden, sharp dislocations in coking coal pricing has not been a demand surge or a trade policy shift. It has been the abrupt, regulatory-driven curtailment of supply...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.18qh.com/zixun/c-2026-06-11-4456882.html" target="_blank" rel="noreferrer">焦煤：突发矿难产地供给减量 后续影响关注复产情况-机构观点-18期货网</a></div>
+        <div class="source-meta">2026-06-11T00:00:00.000Z · www.18qh.com · Exa</div>
+        <p>202 [...] 截至6月10日收盘，焦煤期货震荡走势，以收盘价统计，焦煤主力2609合约+3.5（+0.26%）至1363.5，焦煤远月2701合约+9.5（+0.60%）至1588.5，9-1价差走弱至-225.0。 [...] 截至6月10日收盘，焦煤期货震荡走势，以收盘价统计，焦煤主力2609合约+3.5（+0.26%）至1363.5，焦煤远月2701合约+9.5（+0.60%）至1588.5，9-1价差走弱至-225.0。S1.3 G75山西主焦煤（介休）仓单1630元/吨，环比+30.0元/吨，基差+256.5元/吨；S1.3 G75主焦煤（蒙5）沙河驿仓单1426.0元/吨（对标），环比+0.0元/吨，蒙5仓单基差+62.5元/吨。 [...] 截至6月4日，汾渭统计88家样本煤矿产能利用率72.62%，环比-2.94%，原煤产量733.52万吨/周，周环比-29.66万吨/周，原煤库存118.77万吨，周环比-16.80万吨，精煤产量371.43万吨/周，周环比-14.17万吨/周，精煤库存78.13万吨，周环比-20.19万吨。 [...] 截至6月10日，钢联统计523矿样本煤矿产能利用率69.6%，周...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.finermarketpoints.com/post/coal-market-outlook-asx-investors" target="_blank" rel="noreferrer">Coal Market Outlook: What ASX Investors Need to Know</a></div>
+        <div class="source-meta">2026-06-04T00:00:00.000Z · www.finermarketpoints.com · Exa</div>
+        <p>Coal Market Outlook: What ASX Investors Need to Know top of page Written by Christopher Hall, AdvDipFP | Authorised Representative, AFSL 526688 | Updated June 2026 The coal market outlook for ASX investors in 2026 is being shaped by a fundamental disconnect between the Western energy transition narrative and the arithmetic of global demand. Global coal demand reached 8,805 million tonnes in 2024 — the highest level ever recorded, according to the IEA Coal Annual 2025 (December 2025). The International Energy Agency...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.cnenergynews.cn/article/4RnYis5644k" target="_blank" rel="noreferrer">煤市供应收缩叠加需求升温，煤炭板块或迎来上行窗口 | 投研报告</a></div>
+        <div class="source-meta">2026-06-01T00:00:00.000Z · www.cnenergynews.cn · Exa</div>
+        <p>开源证券近日发布煤炭行业周报：截至5月29日，秦港Q5500动力煤平仓价为854元/吨，周环比上涨19元/吨。本周山西安全事件后检查规范扩大，重点打击隐蔽工作面、越界开采等问题。同时夏季用电高峰临近，下游淡季持续去库后旺季补库需求随时启动。 [...] 本周要闻回顾：煤市供应收缩叠加需求升温，煤炭板块或迎来上行窗口动力煤：截至5月29日，秦港Q5500动力煤平仓价为854元/吨，周环比上涨19元/吨。本周山西安全事件后检查规范扩大，重点打击隐蔽工作面、越界开采等问题。同时夏季用电高峰临近，下游淡季持续去库后旺季补库需求随时启动。但政策层面，国家发改委召开2026年全国迎峰度夏能源保供工作会议，部署多项举措保障电力用煤稳定供应：依托长协煤夯实电煤供应基本盘，统筹运力优先保障煤炭调运，严守电厂库存安全底线，同时强化现货价格监管，严厉打击哄抬煤价等违规行为。现阶段，安全督查、部分产区停产对煤价形成支撑，但在全方位保供政策的对冲下，预计国内动力煤价格将呈现温和上行态势。焦煤：截至5月29日，京唐港主焦煤报价1830元/吨，周环比上涨120元/吨。焦煤期货处于较高水平1286元/吨，周环比上涨95元/吨。本周国内炼焦煤市场偏强运行。供...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://discoveryalert.com.au/chinese-coking-coal-19-month-high-supply-shock-2026/" target="_blank" rel="noreferrer">Chinese Coking Coal Hits 19-Month High on Supply Fears</a></div>
+        <div class="source-meta">2026-06-01T00:00:00.000Z · discoveryalert.com.au · Exa</div>
+        <p>Chinese Coking Coal Hits 19-Month High on Supply Fears # Chinese Coking Coal Reaches 19-Month High Amid Supply Concerns BY MUFLIH HIDAYAT ON JUNE 1, 2026 ## The Hidden Architecture of a Coal Price Shock Commodity markets have a peculiar tendency to absorb risk quietly until they cannot. Inventory buffers thin out, alternative supply routes weaken, and regulatory pressure builds in the background, all while spot prices remain seemingly stable. Then a single catalytic event collapses the illusion of equilibrium, and...</p>
+      </article>
+    </div>
+      </div>
+
+      <div class="panel">
+        <h3>ultramarinus 云端 chunks（辅助验证）</h3>
+        <div class="sources">
+      <article class="source-card ultra">
+        <div class="source-title">上海能源,中国神华,中煤能源,兖煤澳大利亚,兖矿能源,华阳股份,山煤国际,山西焦煤,平煤股份,广汇能源,昊华能源,晋控煤业,淮北矿业,潞安环能,陕西煤业</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>今日煤炭调整快评：错杀。 板块回落几个声音？ ①原油价格跌、股票跌，煤炭也得跌； ②陕西强力保供，煤炭放量； ③焦炭6轮提涨后，焦煤上涨乏力； ④港口端不断累库，需求证伪。 如何判断负面声音？ ①海外火电天然气占比大，煤气关联度强，原油影响小。 ②陕西省2023-2025年保供年均增量2000万吨，增产空间有限。 ③6轮提涨非尽头，钢厂亏损不亏现金流，铁水高位可期。 ④港口库存累长协，结构性紧缺不改，现货有限。 结论：旺季供需矛盾有望持续强化，逻辑未改，上行未完！ 投资建议：弹性优先，重点关注炼焦煤【潞安环能】【淮北矿业】【山西焦煤】【平煤股份】【上海能源】，动力煤【兖矿能源A+H（2026年度金股）】【兖煤澳大利亚】【广汇能源】【中煤能源A+H】【中国神华A+H】以及【华阳股份】【晋控煤业】【山煤国际】【陕西煤业】【昊华能源】。 风险提示：需求不及预期，地缘政治干扰，政策不确定性等 ------------------------------------------------------------</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">爱旭股份,隆基绿能,华润置地,中海地产,金茂集团,建发股份,潞安环能,淮北矿业,平煤股份,山西焦煤,兖矿能源,鲁西化工,万华化学,华鲁恒升,三友化工</div>
+        <div class="source-meta">2026-06-10 · meeting · ultramarinus</div>
+        <p>问题：当前有色金属板块的分化格局如何，哪些细分品种值得重点关注？ 近期整个有色板块的走势偏弱，但内部的分化非常严重。偏向价值属性的大金属，包括铜、铝、黄金，都还在继续调整的过程中，背后主要的压制因素来自海外货币政策预期波动对大宗商品金融属性的扰动。不过换个角度看，比如电解铝，跌到现在这个位置，部分股票的股息率已经变得非常可观，有些标的的股息率已经到了12%到15%这个区间。从估值和股息回报的角度来说，当前的赔率已经足够，只是胜率的出现还需要等待宏观大环境的扭转。 回答：今天的重点更多在小金属这个方向上。钨这个品种最近走出了相对独立的行情。钨的价格经历了前面一轮大幅上涨和大幅下跌之后，目前已经跌到了产业链下游愿意重新介入的区间。当钨价回到40万到50万这个区间时，下游的补库预期明显增强，部分刀具企业已经开始逐步补库。这一轮补库的节奏和心态，跟上一轮大涨期间的补库有本质区别。上一轮价格上涨时，产业的心态是买涨不买跌，追涨行为比较明显；但经历过今年1月到四五月份那波急涨急跌之后，产业心态已经变成了买跌不买涨，价格涨得太快太急的时候，采购反而会延后，而价格一旦企稳或小幅回调，下游就会重新下场采购前端原料。近两周钨价都在温和上涨，这种...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">晋控煤业,方正证券</div>
+        <div class="source-meta">2026-06-10 · meeting · ultramarinus</div>
+        <p>问题：公司近期的销售和价格策略是怎样的？二季度以来煤价回升对公司的业绩有多大的拉动？ 回答：关于销售和价格这块，可能也是大家比较关心的地方。先回顾一下今年一季度的基本情况，那会儿的利润同比去年降幅是比较明显的。一个核心原因是去年一季度虽然市场煤价在跌，但我们当时还有一些相对固定的销售价格在维持，没有立刻随行就市下调，所以利润表现还不错。但到了今年一季度，合同执行就更贴近市场了，价格上确实要比去年同期低一块。不过这个局面从4、5月份开始就有了明显的好转。大家也都看到了，尤其是过了五一假期之后，煤价上涨的速度是比较快的。所以从4月份开始，到整个5月份，我们实现的售价相比一季度是有一个显著抬升的，带来的利润情况也比较可观，跟去年同期比的话，相对还是要好多了。 我们公司的特点是市场煤的占比比较大，所以对市场价的敏感度很高。两个矿井的定价机制也不太一样，这里可以展开说一下。位于大同的塔山矿，从今年开始，它的坑口长协价是直接按市场价来走的。具体操作就是设置一个坑口上限，现在是570元/吨。如果市场价低于这个上限，就按市场价成交；如果市场价涨超了这个上限，就按下限价格，也就是570元来销售。现在市场价已经超了，所以塔山这边就是贴着570元...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">爱旭股份,隆基绿能,华润置地,中海地产,金茂集团,建发股份,潞安环能,淮北矿业,平煤股份,山西焦煤,兖矿能源,鲁西化工,万华化学,华鲁恒升,三友化工</div>
+        <div class="source-meta">2026-06-10 · meeting · ultramarinus</div>
+        <p>问题：当前煤炭板块的核心投资逻辑发生了怎样的切换，为什么说焦煤是此轮行情的主导品种？ 煤炭板块最近的走势经历了一个比较明显的逻辑切换。前几周板块整体维持相对强势，从5月22日山西发生安全事故之后，行情的核心驱动就已经开始发生转变。在此之前，煤炭股的投资逻辑很大程度上跟随海外地缘因素和油价波动，品种上也以动力煤为主导；但这次事故之后，整个煤炭板块的核心驱动力已经从海外的油价地缘因素，切换到了国内供给收缩这条主线上来，主导品种也从动力煤切换到了焦煤。 回答：这周一行情出现了一个转折点，当晚发生了三件事，对板块情绪形成了短期压制。第一件事是陕西发改委释放保供信号，提出要稳产增产、释放先进产能，这对动力煤构成负面压制；第二件事是关于蒙煤的，市场传闻空头在采购蒙煤准备在09合约上交割，对期货端情绪造成冲击；第三件事是大家担心下游钢材价格涨不上去，产业链价格传导不顺畅，从而反过来限制焦煤进一步涨价的空间。 但仔细分析下来，这三个扰动因素都是短期性质的，并不改变中期方向。首先，陕西发改委的保供主要直接影响的是动力煤，焦煤受政策管制相对较少，因为它是一个市场化程度更高的品种，关联影响比较有限。而且保供的抓手是提高长协执行比例，这反而会使得市...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">晋控煤业,方正证券</div>
+        <div class="source-meta">2026-06-10 · meeting · ultramarinus</div>
+        <p>问题：面对当前的市场环境，公司如何看待后续的价格走势？迎峰度夏的旺季预期对生产节奏会有扰动吗？ 回答：对于未来的价格走势，尤其是迎峰度夏期间的表现，我们可以从几个维度来看。首先，传统的夏季用煤旺季，每年到这个时候，需求端都是一个潜在的支撑，这是比较正常的季节性规律。每年夏季相关部门都会提一下保障供应的话题，这是一种常态，但今年的特殊之处在于，需求侧的旺季效应和供给侧的强安监出现了叠加。 这也就回答了生产节奏会不会被打乱的问题。我们现在的生产是完全按照年初的计划，按月有序推进的。每个月的核定产量和相应的销量，基本不会发生大的变动，尤其是在今年这种安监环境下，更没有去突破核定量去超额生产的可能。矿难发生以后，尽管是国有企业，但各种自查和安监部门的驻矿检查也会带来一些边际上的产销量影响，这个是无法避免的。但总体上，生产是保持平稳的，没有人们想象的那么大的波动。 所以，对于价格的可持续性，我个人理解至少在三季度支撑力度还是存在的。动力煤现在已经看得到了，建材煤虽然我们同样是跟CCI指数挂钩，所以价格的趋势是跟着动力煤大盘子走的。但需求端，动力煤和建材煤面临的局面还是有些差异。建材行业整体的疲弱格局没有改变，所以这就变成了一个成本支撑...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">晋控煤业,方正证券</div>
+        <div class="source-meta">2026-06-10 · meeting · ultramarinus</div>
+        <p>问题：近期山西省矿难事故后，安监对整个煤炭行业及公司自身生产造成了怎样的影响？这种强监管态势预计会持续多久？ 回答：咱们先聊一聊大家现在最关心的这个安全问题吧。最近发生的事故确实是近20年来最大的一场矿难，影响还是很大的。从我的感受来说，现在整个省内，尤其是山西这边，第一要务肯定是保安全，这是毫无争议的。我们公司的情况相对要简单一些，就是两个生产矿井，一个塔山矿，一个四联矿，都是国有大矿。所以最近大家可能听到市场上传闻比较多，担心生产是不是停了，或者受到很大冲击。实际情况是，生产各方面都还是比较正常的，并没有像外界传闻的那样。国有企业和民营企业的状况在这个节骨眼上还是不太一样的，我们受影响的程度远远没有那么严重。 当然，你要说完全没有影响，那也是不客观的。矿难发生以后，生产环节多多少少还是受到了一些扰动。比如企业自查，还有安监部门的互查，这些情况都有发生，所以产量上肯定稍微会有一点影响。但这种影响在国有企业里，它有一套自己的生产秩序和应对机制，是可控的，不像有的民营矿井可能就直接停产了。 咱们再说说这个检查的范围跟以往有什么不同。2024年的时候，我记得山西也搞过一次比较严厉的检查，当时主要是针对超能力生产这方面。但这次的检...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">爱旭股份,隆基绿能,华润置地,中海地产,金茂集团,建发股份,潞安环能,淮北矿业,平煤股份,山西焦煤,兖矿能源,鲁西化工,万华化学,华鲁恒升,三友化工</div>
+        <div class="source-meta">2026-06-10 · meeting · ultramarinus</div>
+        <p>问题：当前地产销售市场呈现怎样的结构性特征，这种哑铃型分化对开发商意味着什么？ 今年地产销售市场出现了一个非常明显的两极分化现象，可以形象地总结为哑铃型结构。简单说就是头部的高端豪宅和底部的低总价刚需产品卖得都不错，而中间段的改善型产品相对承压。 回答：从近期的微观数据来看，以北京和上海为例，在四五月销售榜单的前20名里，差不多有一半的产品，套均总价都在2000万以上，属于典型的豪宅品类。这种现象的背后，跟这几年科技造富、科创板带来的财富效应有很大关系。我们近期在杭州和深圳做终端调研时，案场销售也反馈，有不少厂二代和从事网红经济的群体在入市置业。也就是说，产业变迁确实催生了一批新富阶层，而这部分购买力在核心城市豪宅市场的释放是相对充分的。而且从去年底开始，限价已经充分打开，开发商在定价上拥有了很大的灵活性，可以更自由地通过提升产品力来获取更高的售价回报。因此，在几个核心城市能看到开发商在产品上非常用力，做出来的产品力非常卷，也相应取得了不错的销售成绩。 哑铃的另一端，是套均总价在500万以内的产品，表现也相当出挑。仍然以北京为例，4月和5月这两个月，销售金额排行榜前5名的项目中有4个都是这种低总价产品。它们上榜的共同路径是靠...</p>
+      </article>
+    </div>
+      </div>
+
+      <div class="grid two">
+        <div class="panel">
+          <h3>关键事件时间线</h3>
+          <p class="preline">- 2026-06-11：煤炭板块回调被云端快评定义为“错杀”，负面声音集中在原油下跌、陕西保供、焦煤上涨乏力和港口累库，但观点认为旺季供需矛盾未改。
+- 2026-06-10：行业会议认为5月22日山西安全事故后，煤炭行情主线从海外油价/地缘因素切换到国内供给收缩，主导品种从动力煤切换到焦煤。
+- 2026-06-10：晋控煤业交流显示，4月和5月煤价较一季度明显改善，市场煤占比高的公司对价格弹性更强。</p>
+        </div>
+        <div class="panel">
+          <h3>待验证假设</h3>
+          <p class="preline">- [待验证] 山西强安监是否持续到三季度，并对民营矿和边际产量形成实质约束。
+- [待验证] 陕西保供是否主要提高长协执行比例，而非释放足以压制现货价格的新增供给。
+- [待验证] 焦炭多轮提涨能否在钢厂现金利润仍可承受的情况下继续向焦煤传导。
+- [待验证] 港口库存累积是否只是长协煤结构性累库，而不是现货供需真实宽松。</p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="topic">
+      <div class="topic-head">
+        <div>
+          <h2>厄尔尼诺</h2>
+          <div class="topic-sub">宏观主题/气候 / ENSO/极端天气</div>
+        </div>
+        <div class="source-count">
+          <span>Exa 6</span>
+          <span>Chunks 7</span>
+        </div>
+      </div>
+
+      <div class="panel emphasis">
+        <h3>当前基石认知</h3>
+        <p>云端ultramarinus当前对厄尔尼诺的直接材料较少，已有片段主要把极端天气、高温和ENSO影响映射到暑期避暑旅游、电力系统灵活性和火电保障价值。当前跟踪的核心不是判断单一气候事件本身，而是识别气候异常对资产价格的传导链：高温提升空调负荷和火电/煤炭需求，降水异常改变水电出力和农产品供给，极端天气提升防灾减灾和避暑旅游需求。主要反证信号是ENSO信号快速转弱、气温/降水未显著偏离常年、或电力/农产品/旅游数据未出现可交易的边际变化。</p>
+      </div>
+
+      <div class="grid two">
+        <div class="panel">
+          <h3>核心变量</h3>
+          <div class="pills"><span class="pill blue">ENSO指数</span><span class="pill blue">高温持续天数</span><span class="pill blue">降水距平</span><span class="pill blue">水库来水</span><span class="pill blue">水电出力</span><span class="pill blue">火电利用小时</span><span class="pill blue">电力峰值负荷</span><span class="pill blue">农作物单产</span><span class="pill blue">旅游客流</span><span class="pill blue">防汛防旱需求</span></div>
+        </div>
+        <div class="panel">
+          <h3>事件触发词</h3>
+          <div class="pills"><span class="pill amber">高温预警</span><span class="pill amber">暴雨</span><span class="pill amber">干旱</span><span class="pill amber">台风</span><span class="pill amber">洪涝</span><span class="pill amber">迎峰度夏</span><span class="pill amber">限电</span><span class="pill amber">水电偏枯</span><span class="pill amber">空调负荷上行</span><span class="pill amber">避暑需求</span><span class="pill amber">农产品减产</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>产品/主题关键词</h3>
+        <div class="pills"><span class="pill ">厄尔尼诺</span><span class="pill ">拉尼娜</span><span class="pill ">ENSO</span><span class="pill ">高温</span><span class="pill ">暴雨</span><span class="pill ">干旱</span><span class="pill ">水电</span><span class="pill ">火电</span><span class="pill ">空调负荷</span><span class="pill ">避暑旅游</span><span class="pill ">农产品</span></div>
+      </div>
+
+      <div class="panel">
+        <h3>Exa 外部公开信息（高权重）</h3>
+        <div class="sources">
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://climateimpactcompany.com/june-2026-enso-outlook-noaa-announces-presence-of-el-nino-conditions-possible-record-strength-oceanic-el-nino-in-2026-but-enso-climate-may-be-less-intense-2-2/" target="_blank" rel="noreferrer">Possible Record Strength Oceanic El Nino in 2026 but ENSO Climate May Be Less Intense - Climate Impact Company</a></div>
+        <div class="source-meta">2026-06-11T00:00:00.000Z · climateimpactcompany.com · Exa</div>
+        <p>Possible Record Strength Oceanic El Nino in 2026 but ENSO Climate May Be Less Intense - Climate Impact Company # Possible Record Strength Oceanic El Nino in 2026 but ENSO Climate May Be Less Intense ###### Mediterranean Sea Marine Heatwave Shifting East, Should Influence Upper Air Pattern Later June 06/09/2026, 11:19 am EDT ###### Mediterranean Sea Marine Heatwave Shifting East, Should Influence Upper Air Pattern Later June 06/09/2026, 11:19 am EDT June 2026 Climate Impact Company ENSO Outlook Issued: Thursday June...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://weatherwest.com/archives/43880" target="_blank" rel="noreferrer">Special update: Rising odds of a strong-to-historic El Niño event in 2026, with growing likelihood of significant regional-to-global scale impacts - Weather West</a></div>
+        <div class="source-meta">2026-06-11T00:00:00.000Z · weatherwest.com · Exa</div>
+        <p>Special update: Rising odds of a strong-to-historic El Niño event in 2026, with growing likelihood of significant regional-to-global scale impacts - Weather West ### A quick refresher: What is El Niño and how can it affect global weather patterns? Schematic diagram depicting the large-scale atmospheric effects of El Niño and La Niña. The diagram shows how El Niño shifts the primary region of deep tropical thunderstorm activity well eastward across the basin, which is the primary mechanism through which it alters gl...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://energyreader.io/brief/1890" target="_blank" rel="noreferrer">Seasonal Weather Outlook — June 8, 2026 — EnergyReader.io</a></div>
+        <div class="source-meta">2026-06-08T00:00:00.000Z · energyreader.io · Exa</div>
+        <p>Seasonal Weather Outlook — June 8, 2026 — EnergyReader.io EnergyReader 2026-06-08 09:40 # Seasonal Weather Outlook — June 8, 2026 By EnergyReader Newsroom· June 8, 2026 Seasonal Weather Outlook — June 8, 2026 El Niño&#x27;s near-certain emergence by mid-summer, paired with an easterly QBO, tilts the balance toward a warm Northern Hemisphere summer now and a blocking-prone European winter later — but the EC46 ensemble refuses to commit on NW European heat past week one. ENSO &amp; Teleconnections NOAA CPC puts El Niño at an...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://wmo.int/media/news/asean-climate-outlook-consensus-bulletin-june-august-2026" target="_blank" rel="noreferrer">ASEAN Climate Outlook - Consensus Bulletin for June to August 2026</a></div>
+        <div class="source-meta">2026-06-10T00:00:00.000Z · wmo.int · Exa</div>
+        <p>ASEAN Climate Outlook - Consensus Bulletin for June to August 2026 # ASEAN Climate Outlook - Consensus Bulletin for June to August 2026 News 10 June 2026 Above-normal temperatures are expected across most parts of Southeast Asia. Below-normal rainfall conditions are likely over much of the Maritime Continent, including the southern Philippines, Brunei Darussalam, and Singapore. A mix of below- to above-normal rainfall is predicted over mainland Southeast Asia.* Share: Consensus map for JJA 2026 - probabilistic rain...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://inigoinsurance.com/catastrophe-research/a-big-el-nino-event-is-likely-in-2026-but-whats-the-context-behind-the-headlines-and-what-are-the-global-implications/" target="_blank" rel="noreferrer">Inigo Insurance | Catastrophe Research</a></div>
+        <div class="source-meta">2026-06-11T00:00:00.000Z · inigoinsurance.com · Exa</div>
+        <p>Inigo Insurance | Catastrophe Research Inigo insights # A Big El Niño Event is Likely in 2026. But What’s the Context Behind the Headlines, and What are the Global Implications? Written by Daniel Swain PhD Back to all articles Catastrophe Research/ Catastrophe Insights/ A Big El Niño Event is Likely in 2026. But What’s the Context Behind the Headlines, and What are the Global Implications? ## Key points - Contact - A strong to very strong El Niño event is highly likely in 2026, with the official NOAA forecast calli...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.thehindubusinessline.com/economy/agri-business/el-nino-has-set-in-positive-iod-likely-by-july-says-japanese-weather-body/article71088682.ece" target="_blank" rel="noreferrer">El Nino has set in, Positive IOD likely by July, says Japanese weather body - The HinduBusinessLine</a></div>
+        <div class="source-meta">2026-06-11T00:00:00.000Z · www.thehindubusinessline.com · Exa</div>
+        <p>El Nino has set in, Positive IOD likely by July, says Japanese weather body - The HinduBusinessLine ##### SENSEX 73,832.55 -150.63 ##### NIFTY 23,161.60 -53.35 ##### CRUDEOIL 8,563.00 -163.00 ##### GOLD 147,503.00 -514.00 ##### SILVER 234,031.00 -1,474.00 ##### SENSEX 73,832.55 -150.63 ##### NIFTY 23,161.60 -53.35 ##### NIFTY 23,161.60 -53.35 ##### CRUDEOIL 8,563.00 -163.00 ##### CRUDEOIL 8,563.00 -163.00 ##### GOLD 147,503.00 -514.00 # El Nino has set in, Positive IOD likely by July, says Japanese weather body ##...</p>
+      </article>
+    </div>
+      </div>
+
+      <div class="panel">
+        <h3>ultramarinus 云端 chunks（辅助验证）</h3>
+        <div class="sources">
+      <article class="source-card ultra">
+        <div class="source-title">万泽股份,中信建投,中国动力,应流股份,杰瑞股份,联德股份</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>国产燃机被错杀，坚定看好【中信建投机械】 #今日燃机板块调整原因：# 大摩发布报告，预计全球燃机订单在2026年见顶，2027年起订单下滑，叠加SOFC、燃料电池等补充方案推进，2030年后可能供给过剩。 我们认为： 1️⃣#扩产没有想象中容易、供给端未必会如期增长： 对供给端预测不能简单线性外推，行业扩产从规划到形成稳定交付能力需要时间，且不同厂商、不同机型、不同地区的可交付能力差异较大。重型燃机交付约束来自机头、核心高温部件、长周期锻件、供应链配套、成套集成和现场工程等多个环节。 2️⃣#国产燃机本身就是重要的补充缺口路线、等同于SOFC+发动机等新路线： 海外讨论SOFC、发动机等交付更快的技术路线。一方面，部分路线仍处在早期导入阶段，仍有较多不确定性。另一方面，国产燃机本身即交期较短的重要补充。#考虑最差的情况、如果全球燃机订单下降、国产燃机订单会下降吗？我们只能看到产业仍然维持高景气，国产燃机订单仍在高增、交付周期仍长、有效供给仍偏紧。 总体结论：（1）扩产没有想象中容易，产能过剩一说不谨慎； （2）就算全球燃机订单下降，国产订单不会下降，国产本身就是交期短的重要补充方案，近期出海加速，景气度一片大好。 （3）零部...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">中信证券,英特尔,三星,台积电,群创,友达,康宁,AGC</div>
+        <div class="source-meta">2026-06-11 · meeting · ultramarinus</div>
+        <p>问题：玻璃基载板相比于传统的有机基板或硅中介层，在性能上到底解决了什么关键问题，使其成为面向AI算力芯片的必选项？ 回答：从最根本的物理层面来看，我们这些年无论是做芯片级还是板级的设计，其实都在围绕一个核心主题打转：如何在信号传输过程中让损耗最小、让信号传输最快。这是一个一直悬而未决的问题，从早期在CPU内部用铜互连替代铝互连，到现在我们在封装基板层面寻求材料变革，逻辑是一以贯之的。 纯硅虽然是一种优良的半导体材料，但在高频信号传输场景下，它有一个显著的短板，就是电磁耦合效应。尤其是在当前和未来的高性能、高带宽处理器上，信号频率越来越高，功率越来越大，这种效应会变得非常突出，直接导致严重的信号损耗。这也是为什么我们要寻找替代方案。 玻璃基板方案，也就是以二氧化硅或硼硅玻璃作为传输载体的方案，它的最大特点就在于电学性能极其优异。二氧化硅本质上是纯绝缘材料，其介电常数远低于纯硅。这一物理特性的差异，带来的直接结果就是玻璃基板的损耗因子比纯硅方案要低两到三个数量级。这意味着，在传输同样的高频信号时，玻璃基板的信号完整性要好得多，损耗极低。对于现在动辄几百瓦功耗、需要海量数据吞吐的高算力AI芯片和服务器CPU而言，这种材料特性几乎是...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">有研粉材</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>#有研粉材：AI散热+光伏+商业航天等新兴需求多点开花，利润有望进入加速释放期 #基本盘业务龙头地位稳固，新兴领域有望迎来产业爆发期 1）铜基粉体板块：整体铜基粉体产能接近4万吨，国内市占率约四成占据龙头地位享规模优势，积极拓展海外市场实现份额进一步提升；新兴领域还积极布局电子级氧化铜粉、散热铜粉、光伏铜粉等产品，打开成长新曲线。 2）锡基粉体板块：公司锡基粉体材料产能合计约5000吨，市占率两成左右占据龙头地位；公司持续推进产品结构升级，粒度更细的高附加值锡粉产品份额持续提升。 3）3D打印粉体材料板块：有研增材现有500多吨产能，2025年5月公司成立有研增材山东子公司，扩产4580吨产能，预计26年10月投产，合计产能超5000吨，深度受益商业航天、消费电子等领域带动3D打印产业快速发展。 4）电子浆料板块，公司往锡粉下游延伸拓展包括锡膏、银浆等浆料环节，进一步提升附加值，配套光伏需求快速放量盈利有望持续提升。 #新兴领域材料产业化加速趋势明确：# #AI应用场景：2025年，散热铜粉（华为GPU散热）、氧化铜粉（PCB电镀）、超细铜粉（PCB互联）等高端粉体产品成功实现批量销售； #光伏新技术应用场景：微纳铜粉、银包...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">中信证券,英特尔,三星,台积电,群创,友达,康宁,AGC</div>
+        <div class="source-meta">2026-06-11 · meeting · ultramarinus</div>
+        <p>问题：玻璃基载板量产的技术难度究竟卡在哪两个核心工艺环节？这些难点背后的根本原因是什么？ 回答：目前限制玻璃基载板大规模量产的技术瓶颈，主要集中在两个环节，而这两个环节的根因都出在玻璃材料本身的特性上。 第一个难点是打孔，也就是我们常说的TGV工艺。在硅片上做TSV，无论是用超快激光还是其他刻蚀手段，工艺都相对成熟。因为硅的物理性质比较软，激光打下去易于计算和控制，不易出现意外。但玻璃完全不同，它太硬了，强度太高。直接用传统的超快激光去打孔，会引发一连串的问题，比如内部隐裂、孔壁烧焦烧糊、边缘产生大量毛刺等。这些问题导致后续的镀铜、布线等工艺根本无法顺利进行。为了解决这个问题，现在主流的方案是将激光打孔与湿法刻蚀融合在一起，采用一种叫激光诱导刻蚀的方案，一边打孔一边进行化学刻蚀，这样才能形成孔壁光滑、形态完美的TGV通孔。 第二个难点是孔内的金属化填充，通俗讲就是镀铜。这个环节的挑战在于，玻璃作为一种非金属材料，表面极其光滑，化学性质稳定，与铜等金属材料不相生。在硅上镀铜，我们主要担心铜的扩散性太强，会过度渗透；而在玻璃上镀铜，情况则完全相反，根本镀不满。如果镀铜工艺控制不好，孔内就会产生微小的填充缺陷，这些缺陷肉眼难以察觉...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">合锻智能,龙头股份</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>【合锻智能】空间感更新： 1.设备量的三重通胀：1）层数增加，增加压力压的次数，增加设备。2）层数变多导致受热压力不均，单次一个托盘放的PCB片数减少。3）材料升级，加热时间变长。3者综合保守估计4-5×！ 2.大家最爱的涨价：高温控制难度大，厚板子压力控制难，都是涨价点，龙头企业切实已经相比去年涨价50%！ 3.只算高端Ai需求：去年300台，今年1000台，实打实3×增长！明年考虑Rubin持续扩产+难度升级，可能上修到2000台。而龙一企业500台左右的产能是比较限制死的，超出部分的订单会持续增加+持续推动涨价，利润率20%涨到30%也有可能 4.未来的增量期权：新增CCL压机市场，PCB里新增Msap市场，这两个加一起粗略估计是能再造一个PCB压机市场 注：以上只统计了德国两家高端企业瞄准的最高端Ai市场，普通PCB市场当然也有压机需求。市场总台数会攀升至大家听到的一些4000/6000/8000台需求（也看是不是包含统计了CCL部分） 估值：简单算，Ai这边，明年估计1500台缺口，300万还要涨价，利润率可能攀升25%往上，10亿的缺口利润，30×对应300亿缺口市值 ----------------------...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">有研粉材</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>#有研粉材：AI散热+光伏+商业航天等新兴需求多点开花，利润有望进入加速释放期 #基本盘业务龙头地位稳固，新兴领域有望迎来产业爆发期 1）铜基粉体板块：整体铜基粉体产能接近4万吨，国内市占率约四成占据龙头地位享规模优势，积极拓展海外市场实现份额进一步提升；新兴领域还积极布局电子级氧化铜粉、散热铜粉、光伏铜粉等产品，打开成长新曲线。 2）锡基粉体板块：公司锡基粉体材料产能合计约5000吨，市占率两成左右占据龙头地位；公司持续推进产品结构升级，粒度更细的高附加值锡粉产品份额持续提升。 3）3D打印粉体材料板块：有研增材现有500多吨产能，2025年5月公司成立有研增材山东子公司，扩产4580吨产能，预计26年10月投产，合计产能超5000吨，深度受益商业航天、消费电子等领域带动3D打印产业快速发展。 4）电子浆料板块，公司往锡粉下游延伸拓展包括锡膏、银浆等浆料环节，进一步提升附加值，配套光伏需求快速放量盈利有望持续提升。 #新兴领域材料产业化加速趋势明确：# #AI应用场景：2025年，散热铜粉（华为GPU散热）、氧化铜粉（PCB电镀）、超细铜粉（PCB互联）等高端粉体产品成功实现批量销售； #光伏新技术应用场景：微纳铜粉、银包...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">ultramarinus chunk</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>[礼物]【招商计算机】AI日报2026.6.10 #AI产业动态# 1. Anthropic发布Claude Fable 5模型。（财联社） 2. 台积电5月营收达4169.8亿新台币，同比增长30.1%，环比增长1.5%。（腾讯网） 3. OpenAI据悉正洽谈租赁俄亥俄州10GW数据中心。（财联社） 4. Meta与印度信实工业达成168MW的数据中心租赁合作。（腾讯网） 5. SemiAnalysis预计800VDC与CPO落地时间均将延后，其中Scale-up CPO大规模导入时间在2029年，晚于市场此前2027-2028年预期。（财联社） #Token高频数据# 本周截止目前，大模型厂商API Token调用量市场份额前5分别为DeepSeek (18.2%)/Anthropic (16.6%)/Tencent (9.9%)/Google (9.8%)/Xiaomi (9.4%)。(OpenRouter) #AI行业资讯# 1. TensorWave完成3.5亿美元B轮融资，投后估值15.5亿美元。（财联社） 2. 阿里与美的达成战略合作，探索全屋智能生态，将发挥阿里在模型、芯片、算力等方面能力。（财联社） 3....</p>
+      </article>
+    </div>
+      </div>
+
+      <div class="grid two">
+        <div class="panel">
+          <h3>关键事件时间线</h3>
+          <p class="preline">- 2026-06-10：景区板块材料提到今年极端天气较多，部分地区厄尔尼诺现象带来的高温显著，建议关注避暑主题和暑期亲子出游。
+- 2026-06-09：电力系统会议材料讨论风电、光伏、水电、火电、核电未来角色，指出火电将从基荷电源转向调节性、保障性电源。
+- 2026-06-09：同一批材料将“厄尔尼诺”列为标签之一，说明气候异常已被纳入电力系统和算电协同讨论，但直接证据仍偏少。</p>
+        </div>
+        <div class="panel">
+          <h3>待验证假设</h3>
+          <p class="preline">- [待验证] 2026年夏季高温是否显著超季节性，并带动空调负荷、电厂日耗和动力煤需求上修。
+- [待验证] 降水异常是否导致水电偏枯，从而提高火电利用小时和容量电价/辅助服务价值。
+- [待验证] 极端天气是否对农产品供给形成可交易的价格冲击。
+- [待验证] 高温避暑需求是否持续转化为景区客流和酒店入住率改善。</p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="topic">
+      <div class="topic-head">
+        <div>
+          <h2>美联储</h2>
+          <div class="topic-sub">宏观 / 美联储/美元流动性</div>
+        </div>
+        <div class="source-count">
+          <span>Exa 7</span>
+          <span>Chunks 7</span>
+        </div>
+      </div>
+
+      <div class="panel emphasis">
+        <h3>当前基石认知</h3>
+        <p>云端ultramarinus近期将美联储主线放在通胀、就业和地缘油价对降息路径的约束上。6月中旬材料显示，最新通胀数据没有与此前超预期就业形成叠加冲击，短期缓和了流动性收紧担忧；但如果油价和地缘局势继续推升通胀预期，美联储降息路径可能再度受阻，带来美债收益率上行和风险资产估值压缩。当前核心判断是系统性金融危机概率低于流动性冲击概率，资产定价关键在于通胀粘性、就业降温和点阵图信号是否重新改变降息预期。</p>
+      </div>
+
+      <div class="grid two">
+        <div class="panel">
+          <h3>核心变量</h3>
+          <div class="pills"><span class="pill blue">通胀是否超预期</span><span class="pill blue">就业数据强弱</span><span class="pill blue">降息次数定价</span><span class="pill blue">美债实际利率</span><span class="pill blue">油价冲击</span><span class="pill blue">地缘风险</span><span class="pill blue">美元流动性</span><span class="pill blue">AI估值久期</span><span class="pill blue">风险偏好</span></div>
+        </div>
+        <div class="panel">
+          <h3>事件触发词</h3>
+          <div class="pills"><span class="pill amber">FOMC会议</span><span class="pill amber">点阵图更新</span><span class="pill amber">鲍威尔讲话</span><span class="pill amber">CPI公布</span><span class="pill amber">PCE公布</span><span class="pill amber">非农就业</span><span class="pill amber">美债拍卖</span><span class="pill amber">油价飙升</span><span class="pill amber">地缘冲突</span><span class="pill amber">流动性冲击</span><span class="pill amber">黑色星期五</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>产品/主题关键词</h3>
+        <div class="pills"><span class="pill ">联邦基金利率</span><span class="pill ">FOMC</span><span class="pill ">点阵图</span><span class="pill ">CPI</span><span class="pill ">PCE</span><span class="pill ">非农</span><span class="pill ">美债收益率</span><span class="pill ">美元指数</span><span class="pill ">油价</span><span class="pill ">通胀预期</span><span class="pill ">降息预期</span></div>
+      </div>
+
+      <div class="panel">
+        <h3>Exa 外部公开信息（高权重）</h3>
+        <div class="sources">
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.financecalendar.com/event/fomc-rate-decision-june-2026/" target="_blank" rel="noreferrer">FOMC Rate Decision June 2026: Date, Time &amp; What to Expect | Finance Calendar</a></div>
+        <div class="source-meta">2026-06-05T00:00:00.000Z · www.financecalendar.com · Exa</div>
+        <p>FOMC Rate Decision June 2026: Date, Time &amp; What to Expect | Finance Calendar # FOMC Rate Decision June 2026 ## June 17 Home› Events› Central Banks &amp; Monetary Policy› FOMC Rate Decision June 2026 Central Banks &amp; Monetary Policy High Impact # FOMC Rate Decision June 2026 The Federal Open Market Committee (FOMC) announces its June 2026 rate decision on Wednesday, June 17, 2026, at 14:00 Eastern Time, following a two-day meeting on June 16-17. The Fed is widely expected to hold the target federal funds rate in the 3.50...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.interactivecrypto.com/172-000-jobs-and-a-20-hike-probability-the-fed-s-tightest-corner-since-2023-jun-2026" target="_blank" rel="noreferrer">172,000 jobs and a 20% hike probability: the Fed&#x27;s tightest corner since 2023</a></div>
+        <div class="source-meta">2026-06-08T00:00:00.000Z · www.interactivecrypto.com · Exa</div>
+        <p>172,000 jobs and a 20% hike probability: the Fed&#x27;s tightest corner since 2023 May nonfarm payrolls rose 172,000, nearly double the consensus expectation, while unemployment held at 4.3% for the third consecutive month. The effective federal funds rate stands at 3.63% as of May 2026. Goldman Sachs has doubled its estimated probability of a rate hike to 20%, now expecting the final two cuts in June and December 2027. ## A labor market too strong for its own comfort The jobs report released on June 07, 2026 did not ju...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.gate.com/blog/fed-dual-dilemma-oil-driven-cpi-3-8-percent-jolts-job-openings-surge-market-impact-analysis" target="_blank" rel="noreferrer">The Fed’s Double Dilemma: Oil Prices Drive CPI Up to 3.8%, While JOLTS Surges Unexpectedly by 731,000 | Gate Blog</a></div>
+        <div class="source-meta">2026-06-03T00:00:00.000Z · www.gate.com · Exa</div>
+        <p>The Fed’s Double Dilemma: Oil Prices Drive CPI Up to 3.8%, While JOLTS Surges Unexpectedly by 731,000 | Gate Blog The Fed’s Double Dilemma: Oil Prices Dri... # The Fed’s Double Dilemma: Oil Prices Drive CPI Up to 3.8%, While JOLTS Surges Unexpectedly by 731,000 Markets Updated: 06/03/2026 08:53 June 17, 2026 marks the conclusion of the Federal Reserve’s two-day FOMC policy meeting—the first chaired by newly appointed Chairman Kevin Walsh. According to the latest CME FedWatch tool data, there is a 99.2% probability...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://blogerroom.com/finance/fomc-june-17-meeting-will-the-fed-raise-rates-as-inflation-hits-a-three-year-high" target="_blank" rel="noreferrer">FOMC June 17 Meeting: Will the Fed Raise Rates as Inflation Hits a Three-Year High? | Blogerroom</a></div>
+        <div class="source-meta">2026-06-11T00:00:00.000Z · blogerroom.com · Exa</div>
+        <p>FOMC June 17 Meeting: Will the Fed Raise Rates as Inflation Hits a Three-Year High? | Blogerroom Finance JB Mr. Jitendra Bhatt June 11, 2026 · 13 min read 🌐 Language 🇬🇧 English▼ # FOMC June 17 Meeting: Will the Fed Raise Rates as Inflation Hits a Three-Year High? Inflation just hit 4.2% — a 3-year high. All eyes are on the Fed&#x27;s June 17 meeting and new chair Kevin Warsh. Here&#x27;s what it means for your money. On Tuesday and Wednesday this week, a small group of people will sit around a table in Washington DC and make...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.bostonfed.org/publications/current-policy-perspectives/2026/reassessing-us-economys-vulnerability-oil-shocks.aspx" target="_blank" rel="noreferrer">Reassessing the U.S. Economy’s Vulnerability to Oil Shocks - Federal Reserve Bank of Boston</a></div>
+        <div class="source-meta">2026-06-04T00:00:00.000Z · www.bostonfed.org · Exa</div>
+        <p>Reassessing the U.S. Economy’s Vulnerability to Oil Shocks - Federal Reserve Bank of Boston # Reassessing the U.S. Economy’s Vulnerability to Oil Shocks June 4, 2026 Full text (pdf) Appendix (pdf) Data (xlsx) more Federal Reserve Bank of Boston The views expressed herein are solely those of the authors and should not be reported as representing the views of the Federal Reserve Bank of Boston, the principals of the Board of Governors, or the Federal Reserve System. Since the start of the United States–Iran conflict...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.frbsf.org/research-and-insights/publications/fedviews/2026/06/sf-fedviews-june-4-2026/" target="_blank" rel="noreferrer">SF FedViews: Uncertainty Clouds the Outlook on Inflation and the Economy - San Francisco Fed</a></div>
+        <div class="source-meta">2026-06-04T00:00:00.000Z · www.frbsf.org · Exa</div>
+        <p>SF FedViews: Uncertainty Clouds the Outlook on Inflation and the Economy - San Francisco Fed # SF FedViews: Uncertainty Clouds the Outlook on Inflation and the Economy Author --- Òscar Jordà Download PDF (1 MB) June 4, 2026 Òscar Jordà, senior policy advisor at the Federal Reserve Bank of San Francisco, shared views on the current economy and the outlook from the Economic Research Department as of June 4, 2026. --- Geopolitical events have contributed to elevated inflation and have had a moderating effect on econom...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.fool.com/investing/2026/06/08/fed-june-inflation-forecast-nightmare-fuel-wall-st/" target="_blank" rel="noreferrer">The Federal Reserve&#x27;s June Inflation Forecast Is In, and It&#x27;s Not Nightmare Fuel for Wall Street for the First Time in Several Months | The Motley Fool</a></div>
+        <div class="source-meta">2026-06-08T00:00:00.000Z · www.fool.com · Exa</div>
+        <p>The Federal Reserve&#x27;s June Inflation Forecast Is In, and It&#x27;s Not Nightmare Fuel for Wall Street for the First Time in Several Months | The Motley Fool Accessibility Menu ▲ S&amp;P 500 +---%|▲ Stock Advisor +---%Join The Motley Fool It&#x27;s been a history-making past month for Wall Street. We&#x27;ve watched the Dow Jones Industrial Average (^DJI+0.70%), S&amp;P 500 (^GSPC+0.50%), and Nasdaq Composite (^IXIC+0.31%) all gallop to fresh highs, as well as witnessed a rare changing of the guard at America&#x27;s preeminent financial instit...</p>
+      </article>
+    </div>
+      </div>
+
+      <div class="panel">
+        <h3>ultramarinus 云端 chunks（辅助验证）</h3>
+        <div class="sources">
+      <article class="source-card ultra">
+        <div class="source-title">中金公司</div>
+        <div class="source-meta">2026-06-11 · meeting · ultramarinus</div>
+        <p>问题：最新的通胀数据如何与上周超预期的就业数据形成互动？这对市场意味着什么？ 这次的通胀数据最核心的观察点，在于它没有和上周五超预期的就业数据形成一个叠加性的冲击。大家应该记忆犹新，上周五的就业数据大幅超出市场预期，这件事本身已经对流动性预期和资本市场带来了一次比较大的冲击。当时市场最担心的问题是，如果接下来的通胀数据继续向上超预期，那么基本面的两个强劲数据就会形成共振，这种叠加对于市场带来的冲击一定会非常剧烈，并且会进一步演绎。但现在我们看到的实际结果是，昨天公布的通胀数据整体上来说，大部分指标都是符合预期的。通胀虽然在上冲，但这种上冲的幅度并没有超出大家预期的阈值或者说范畴。这就意味着，从通胀数据本身来看，它没有和就业数据的超预期形成叠加，因此市场对基本面和流动性收紧的预期冲击，在未来一个短期的时间窗口内，不会出现叠加演绎的情况。从交易层面我们也能看到相似的迹象，上周纳斯达克出现巨震之后，虽然本周有些波动，但整个波动幅度还是停留在一个相对可控的范围里，并没有出现情绪和交易层面上下跌的剧烈演绎。所以综合来看，这份通胀数据虽然方向上是向上的，但因为没有超预期，它还是在短期内对市场情绪起到了稳定和安抚的作用。用一句话来总结，就...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">中金公司</div>
+        <div class="source-meta">2026-06-11 · meeting · ultramarinus</div>
+        <p>问题：市场的资产表现如何验证了“未形成叠加冲击”的判断？后续还有哪些潜在风险？ 从资产表现上可以看到，这种因数据扰动带来的流动性担忧所导致的资产冲击，目前还没有演绎成一个比较大的剧烈下跌。上周五的非农数据引发的巨震，在本周并没有持续扩大。这表明，通胀数据虽然向上，但总体符合预期的这个事实，对市场情绪起到了稳定作用。对于未来，最关键的观察变量其实已经转向了伊朗局势的走向。如果伊朗局势能够在未来一段时间得到有效控制，那么无论是油价还是通胀的预期，都可能得到明显缓解。但反过来，如果伊朗局势在一个月之内还看不到解决的势头，那么油价的高位运行、通胀预期的抬升、以及美联储所受到的掣肘，这些情绪可能会进一步演绎，进而引发资产的进一步动荡和冲击。所以未来一段时间，市场将从单纯关注数据，转向同时关注地缘政治和美联储新主席的政策信号。 回答：有效问题四：请具体解读一下这份通胀数据的内部结构，哪些在涨？哪些在回落？ 我们分项来看这份通胀数据。总体CPI同比上涨4.2%，前值是3.8%，环比上涨0.5%，是持平于市场预期的。而核心CPI同比上涨0.9%，前值是2.8%，环比上涨0.2%，这个是低于市场预期的。所以整体来说，这份数据打消了市场对于通胀...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">金融危机,流动性冲击,AI泡沫,美债利率,再平衡,涨价顺周期</div>
+        <div class="source-meta">2026-06-11 · meeting · ultramarinus</div>
+        <p>问题：上周美股遭遇黑色星期五，全球资产共振调整，这究竟是一次系统性金融危机的开端，还是一次阶段性的流动性冲击？当前市场的核心恐慌点在哪里？ 回答：这个问题直指我们这次汇报最核心的关切。我们把事情拆开来看，上周末那场所谓的黑色星期五，不仅仅是美股单边下跌，它是一次典型的跨资产共振调整，商品、外汇、包括传统意义上的避险资产比如黄金，都在同步下挫。那就不是某个板块的景气问题，而是全市场层面的流动性出了问题。市场现在之所以恐慌情绪蔓延，集中在两个很具体的担忧上，第一是AI泡沫会不会就此破裂，第二是会不会再现类似2008年那样的系统性金融危机。 对于第二个担忧，我们的判断是明确的：在当前美联储降息周期的大背景下，发生系统性金融危机的概率其实是不大的。我们复盘了最近一百年真正意义上可以载入史册的八次金融危机，能够明显看到一条铁律：每一次大型危机，几乎都精准地发生在美联储的加息周期之后。加息构成了流动性环境的根本性拐点，戳破了之前积累下的各类资产泡沫。现在呢？美联储并没有在加息，它是在降息周期中，大的流动性拐点并不存在。所以从宏观大框架上，我们并没有站在那个引爆系统性金融危机的临界点上，这一点是可以比较确定地讲出来的。 但问题出在第二个维...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">ultramarinus chunk</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>【国金非银】中船租赁信息跟踪笔记20260610 国轮国造机遇：这是船厂系租赁公司的专属机遇。在地缘冲突背景下，国家要求能源、粮食、运输类央企按规定比例自建船队，即便短期亏损也必须保障运营。这类央企出于交付安全和合规考量，只会选择中船系等央企船厂合作，而中船租赁凭借母公司船厂资源、资金实力和成熟运营团队，能够解决央企自主造船面临的三大痛点，即稀缺船位、资金考核压力、船舶管理缺失。该业务基本不受市场船价波动影响，属于低风险、稳收益业务。中船系船厂的船位排期已经到了2029-2030年，集团采用“插船”方式尽量来落实，但可落地的订单规模还是受船位限制。如果有机会加大布局，公司会加杠杆投入，当前杠杆率约64%，在业务几乎最低，空间充足。这项业务具体占比要看集团最终能挤出多少船位资源。 租金机制：当下油轮运价持续走高，公司在租金谈判中掌握主动权，能够向上协商提高租金标准。租金是固定基准价加浮动调价的模式，统一在交船前半年左右启动协商，多数情况为交付前三个月落地确认。具体来看，一般在船舶正式交付前三个月至半年，双方重新协商当期租金。整体规则为，若交付前市场运价低于基准价，就按照最初约定基础租金执行；如果市场运价上行，租金同步上调。假如...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">ultramarinus chunk</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>【华鑫海外】粘性通胀的传导，需求破坏的雏形 # 通胀反弹，能源与住房双轮驱动 5月美国CPI同比上涨4.249%，较4月的3.8%和3月的3.2%持续飙升，创下本轮反弹以来的新高；核心CPI同比上涨2.85%，通胀韧性远超市场预期。 5月通胀贡献中能源商品同比贡献率高达1.502%，高油价正作为底层成本快速向交通运输服务及食品基本面传导，粘性通胀的二次传导值得关注。核心服务中住所租金同比贡献高达1.197%。 # 通胀恐慌的下一步 当前美国宏观开始逐步从滞胀预期前期的通胀恐慌逐步进入类滞胀周期。需求破坏的可能性也在升温。实际收入增速被通胀挤压，PPI挤压企业盈利进一步给非农市场降温，当前低招聘低离职的组合更多是一个脆弱的平衡。但于此同时，通胀粘性的传导会使得沃什的截尾PCE也出现拐头向上的情况，因此联储短期只能维持无可奈何的鹰派，唯有等待需求更彻底地崩塌、失业率出现破位，降息大门才会开启。 # 资产策略：逢低黄金，美债现金，杠铃防御 美债：短端作为现金性价比极高。长债尚未到配置机会，虽然未看到通胀对长债利率的助推，短期更多是利率期货追赶美债利率，但短期仍未到最佳配置时期，本周仍有美债拍卖，可能带来期限溢价的回升，建议等到周四...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">行业研究,会议纪要,霍尔木兹,边际向下,美债,通胀,非农就业,美联储</div>
+        <div class="source-meta">2026-06-11 · meeting · ultramarinus</div>
+        <p>问题：从薪资、居民购买力及通胀结构等基础条件审视，为什么说当前宏观环境并不具备启动加息的完备前提？ 回答：从经典的经济学逻辑出发，美联储若要启动加息进程，核心前提必然是经济运行进入了明显的过热区间，这种过热催生了内生性且具有高黏性的通胀上行压力，并且这种压力必须严重到足以使通胀预期出现脱锚风险的程度。但仔细审视当前美国经济的各项基础性条件，我们认为，加息所依赖的这些前置要素几乎没有一个得到了充分的满足。 先从薪资与居民实际购买力这条传导链来看，工资-通胀螺旋效应在当前环境下实际上是失效或缺失的。作为判断这一螺旋的核心指标，美国时薪同比增速整体仍处于回落通道之中，节奏上呈现出偏温和降温的态势。在行业层面，薪资趋势也存在显著分化，大多数刚需服务业的薪资增速被牢牢压制在低位，显然无法汇聚成推动全局薪资全面上涨的压力。更关键的是，受地缘冲突推升油价等因素影响，短期物价水平虽有抬升，但名义薪资的涨幅根本不足以覆盖消费者实际承受的通胀涨幅。我们观察到，美国居民的实际时薪已经出现连续性的涨幅停滞甚至是侵蚀，而将范围扩大到实际个人可支配收入后，同样呈现出实际购买力持续下滑的趋势。这种微观层面的收入困境，自需求端就为未来的消费疲软埋下了挥之不...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">中金公司</div>
+        <div class="source-meta">2026-06-11 · meeting · ultramarinus</div>
+        <p>问题：6月份美联储议息会议，沃什的首秀有哪些核心看点？ 6月份的这次FOMC会议，利率决策本身不是重点，市场对按兵不动的概率定价已经接近96%，结果是没有任何悬念的。真正值得我们花时间讨论的，是沃什要用这场首秀传达什么信号，以及委员会内部的分歧到最后会以怎样的形式呈现出来。 理解6月份的分歧，我们必须回顾一下4月份。在4月的那场会议上，出现了4票异议，这是1992年以来最多的一次。但这四票的方向是相反的：一位委员主张降息25个基点；而克利夫兰、明尼阿波利斯和达拉斯的三位地区联储行长虽然支持维持利率不变，但明确反对在声明里保留宽松偏向的措辞。他们要的是一份对称性声明，这样下一步既可以降息也可以加息，而不是暗示降息可能性更大。 这个分歧结构在6月份发生了一个大变化，那位主张降息的委员任期已经在1月31号届满，鸽派极端声音消失了，但是三位鹰派委员还在。所以6月份的分歧不再是一对三的拉锯，而是沃什能不能凝聚这三位鹰派，同时又不让其他鸽派理事走向反向异议。这就把核心问题落在一件事上：声明措辞里到底要不要保留宽松偏向。如果留着，三位鹰派大概率还会投异议票，沃什首秀就会落下无法整合委员会的印象。如果去掉，转向中性，那么鸽派里的一位理事被市...</p>
+      </article>
+    </div>
+      </div>
+
+      <div class="grid two">
+        <div class="panel">
+          <h3>关键事件时间线</h3>
+          <p class="preline">- 2026-06-11：中金宏观材料认为，最新通胀数据没有和上周超预期就业形成叠加冲击，短期稳定了市场对流动性收紧的担忧。
+- 2026-06-11：同一批材料提示，后续关键变量转向伊朗局势、油价、通胀预期和美联储新主席政策信号。
+- 2026-06-11：市场讨论“黑色星期五”式跨资产共振调整，但云端材料倾向于将其理解为阶段性流动性冲击，而非系统性金融危机开端。</p>
+        </div>
+        <div class="panel">
+          <h3>待验证假设</h3>
+          <p class="preline">- [待验证] 下一轮FOMC点阵图是否继续维持降息路径，还是因通胀韧性转鹰。
+- [待验证] 美国CPI/PCE反弹是否主要由能源和住房驱动，还是扩散到核心服务和薪资。
+- [待验证] 非农就业强劲是否延续，并与通胀共同形成对风险资产的二次冲击。
+- [待验证] 油价和地缘风险是否成为通胀预期再上行的核心外生变量。</p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="topic">
+      <div class="topic-head">
+        <div>
+          <h2>锂矿</h2>
+          <div class="topic-sub">有色金属/新能源 / 锂矿/碳酸锂</div>
+        </div>
+        <div class="source-count">
+          <span>Exa 7</span>
+          <span>Chunks 7</span>
+        </div>
+      </div>
+
+      <div class="panel emphasis">
+        <h3>当前基石认知</h3>
+        <p>云端ultramarinus近期显示锂矿主线从单纯供给过剩担忧转向价格超跌后的去库和旺季需求验证。6月11日材料显示电池级碳酸锂现货约16.65万元/吨、周环比上涨，期货主力从16.4万元附近反弹至17.5万元附近，库存继续下降且仓单回落；需求侧有储能和动力电池排产环比提升，供给侧则关注澳洲矿山扰动、南美盐湖出货、江西/大型锂矿复产和津巴布韦矿源到港。当前核心判断是低位锂价下锂矿具备周期弹性，但必须持续验证库存去化和复产不及预期；主要反证信号是仓单重新累积、复产超预期、储能因锂价上涨出现需求负反馈或电动车排产不及预期。</p>
+      </div>
+
+      <div class="grid two">
+        <div class="panel">
+          <h3>核心变量</h3>
+          <div class="pills"><span class="pill blue">碳酸锂现货价</span><span class="pill blue">LC期货价格</span><span class="pill blue">社会库存</span><span class="pill blue">仓单量</span><span class="pill blue">锂辉石精矿价格</span><span class="pill blue">云母提锂产量</span><span class="pill blue">盐湖产量</span><span class="pill blue">江西复产</span><span class="pill blue">澳洲矿山扰动</span><span class="pill blue">南美盐湖出货</span><span class="pill blue">动储排产</span></div>
+        </div>
+        <div class="panel">
+          <h3>事件触发词</h3>
+          <div class="pills"><span class="pill amber">去库</span><span class="pill amber">仓单下降</span><span class="pill amber">复产推迟</span><span class="pill amber">矿山火灾</span><span class="pill amber">津巴布韦到港</span><span class="pill amber">盐湖出货低于预期</span><span class="pill amber">旺季排产</span><span class="pill amber">储能负反馈</span><span class="pill amber">锂价止跌</span><span class="pill amber">套保公告</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>产品/主题关键词</h3>
+        <div class="pills"><span class="pill ">碳酸锂</span><span class="pill ">电池级碳酸锂</span><span class="pill ">锂辉石</span><span class="pill ">锂精矿</span><span class="pill ">云母锂</span><span class="pill ">盐湖提锂</span><span class="pill ">氢氧化锂</span><span class="pill ">LC期货</span><span class="pill ">仓单</span></div>
+      </div>
+
+      <div class="panel">
+        <h3>Exa 外部公开信息（高权重）</h3>
+        <div class="sources">
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.mysteel.net/analysis/5127438-chinas-lithium-prices-see-marginal-improvement" target="_blank" rel="noreferrer">China&#x27;s lithium prices see marginal improvement | Mysteel</a></div>
+        <div class="source-meta">2026-06-10T00:00:00.000Z · www.mysteel.net · Exa</div>
+        <p>China&#x27;s lithium prices see marginal improvement | Mysteel Terms &amp; Conditions| Privacy Policy| Mysteel.com FREE TRIAL LOGIN Commodities Ferrous Non-Ferrous Energy Chemicals Agriculture New Energy Market Insights News Analysis Mysteel Surveys Prices &amp; Indices Price Curve Mysteel Indices Daily Prices International Prices Import/Export Price My Favorites MyData Commodity DataBuffet Events Products &amp; Services Online Subscriptions Report &amp; Analysis Data Products Consulting ComNect Market Insights Article - Home - / - / -...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.infolink-group.com/energy-article/ess-spot-price-20260610" target="_blank" rel="noreferrer">Lithium salt prices continue to pull back; energy storage cell and system prices hold steady-Industry-InfoLink Consulting</a></div>
+        <div class="source-meta">2026-06-10T00:00:00.000Z · www.infolink-group.com · Exa</div>
+        <p>Lithium salt prices continue to pull back; energy storage cell and system prices hold steady-Industry-InfoLink Consulting - Energy storage - Price &amp; Supply Chain | Category | | --- | | Author | InfoLink | | Updated | June 10, 2026 | ## Lithium ore and lithium salt Over the past week, prices for spodumene concentrate and battery-grade lithium carbonate have continued to fluctuate downward. - Battery-grade lithium carbonate (spot) Price range: RMB 160,000–170,000/MT Average price: RMB 165,000/MT Down 4.3% WoW - Spodu...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://skillings.net/lithium-oversupply-why-2026-is-the-year-the-clearing-price-finally-stabilizes/" target="_blank" rel="noreferrer">Lithium Oversupply</a></div>
+        <div class="source-meta">2026-06-09T00:00:00.000Z · skillings.net · Exa</div>
+        <p>Lithium Oversupply SHARE By Charles Pitts Contents - The BESS Pivot: Absorbing the EV Surplus - Supply-Side Realities: The 2024-2025 Hangover - Defining the 2026 Clearing Price - Geopolitical Risks and the Zimbabwe Factor - The Investor Outlook: From Survival to Execution - Conclusion: The New Normal For the better part of the last three years, the dominant narrative in the lithium market has been one of structural oversupply. The “Great Glut” of 2024 and 2025, driven by a surge in African and Australian production...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://skillings.net/lithium-price-forecast-2026-drivers-risks-and-market-recovery/" target="_blank" rel="noreferrer">Lithium price forecast 2026: Drivers, risks, and market recovery | Skillings</a></div>
+        <div class="source-meta">2026-06-11T00:00:00.000Z · skillings.net · Exa</div>
+        <p>Lithium price forecast 2026: Drivers, risks, and market recovery | Skillings SHARE By Penny Langford Contents - Lithium price forecast 2026: The base, bull, and bear cases - Supply dynamics: Geopolitics and the spodumene crunch - Demand catalysts: Beyond the passenger EV - Market Snapshot: 2026 Lithium Fundamentals - Strategic Outlook: Identifying the Rebound Winners - The 2026 Outlook: Managing Volatility The narrative surrounding the lithium market has shifted dramatically as we move through mid-2026. After a per...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://skillings.net/lithium-price-forecast-2026-the-supply-wall-vs-scaling-ev-sales/" target="_blank" rel="noreferrer">Lithium outlook 2026: down to 109 000t surplus, 80 000t deficit</a></div>
+        <div class="source-meta">2026-06-06T00:00:00.000Z · skillings.net · Exa</div>
+        <p>Lithium outlook 2026: down to 109 000t surplus, 80 000t deficit SHARE By Penny Langford Contents - The 2026 Market Snapshot: Current Pricing and Performance - Demand Drivers: Beyond the Passenger EV - The Supply Wall: Commissioning Risks and Geopolitical Friction - Lithium Price Forecast 2026: Base, Bull, and Bear Cases - Midstream Evolution and the &quot;IRA Effect&quot; - Strategic Outlook for Operators The global lithium market has entered a pivotal transition in mid-2026, characterized by a sharp departure from the overs...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.infolink-group.com/energy-article/ess-spot-price-20260603" target="_blank" rel="noreferrer">Lithium prices remain volatile; small-capacity cell prices rise while system prices hold steady-Industry-InfoLink Consulting</a></div>
+        <div class="source-meta">2026-06-03T00:00:00.000Z · www.infolink-group.com · Exa</div>
+        <p>Lithium prices remain volatile; small-capacity cell prices rise while system prices hold steady-Industry-InfoLink Consulting - Energy storage - Price &amp; Supply Chain | Category | | --- | | Author | InfoLink | | Updated | June 03, 2026 | ## Lithium ore and lithium salt Over the past week, prices for spodumene concentrate and battery-grade lithium carbonate have continued to fluctuate. - Battery-grade lithium carbonate (spot) Price range: RMB 170,000–175,000/MT Average price: RMB 173,000/MT Down 1.4% WoW - Spodumene c...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.mysteel.net/analysis/5127738-chinas-lithium-carbonate-to-further-destock-in-june-amid-tight-ore-supply-and-resilient-demand" target="_blank" rel="noreferrer">China&#x27;s lithium carbonate to further destock in June amid tight ore supply and resilient demand | Mysteel</a></div>
+        <div class="source-meta">2026-06-11T00:00:00.000Z · www.mysteel.net · Exa</div>
+        <p>China&#x27;s lithium carbonate to further destock in June amid tight ore supply and resilient demand | Mysteel Terms &amp; Conditions| Privacy Policy| Mysteel.com FREE TRIAL LOGIN Commodities Ferrous Non-Ferrous Energy Chemicals Agriculture New Energy Market Insights News Analysis Mysteel Surveys Prices &amp; Indices Price Curve Mysteel Indices Daily Prices International Prices Import/Export Price My Favorites MyData Commodity DataBuffet Events Products &amp; Services Online Subscriptions Report &amp; Analysis Data Products Consulting...</p>
+      </article>
+    </div>
+      </div>
+
+      <div class="panel">
+        <h3>ultramarinus 云端 chunks（辅助验证）</h3>
+        <div class="sources">
+      <article class="source-card ultra">
+        <div class="source-title">宁德时代,天华新能,维科技术,鼎胜新材,万顺新材,中科电气,尚太科技,滨海能源</div>
+        <div class="source-meta">2026-06-11 · meeting · ultramarinus</div>
+        <p>问题：从现在这个时点向后看，整个锂电行业的景气度到底怎么样？特别是在即将到来的二季度，行业的业绩表现会如何，支撑这个判断的论据是什么？ 回答：当我们站在当前时点去审视锂电板块，一个核心的结论是，整个行业正处在一个景气度明确向上的阶段，而这个判断首先就落到了即将兑现的二季度业绩上。我们之所以非常笃定地看好二季度的业绩表现，主要来自于量、价和基数三个维度的交叉验证。 首先，从价格端来看，一个最直接的信号就是核心原材料碳酸锂的价格。数据显示，26年二季度的碳酸锂均价相较于26年一季度是更高的。这意味着，对于整个中上游环节，无论是磷酸铁锂、六氟磷酸锂这些中游材料公司，还是最上游的锂矿公司，他们的产品售价在二季度都处于一个相对更有利的位置。成本端如果没有同比例的剧烈变动，这将直接转化为利润表的改善。 其次，从量的角度看，高频的月度排产数据提供了最为扎实的证据。我们可以看到，在度过一季度的春节扰动因素之后，行业的月度排产数据呈现出了持续、环比的向上增长。这本身就是非常强劲的信号。一般来说，一季度因为有春节假期，排产会受到显著影响，这是一种日历效应。而今年的情况是，节后排产不仅恢复，而且动能很强，这直接指向了下游需求的旺盛。所以，从量的角...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">万润新能,万润科技,三维化学,东安动力,云南锗业,亚盛集团,六国化工,兴发集团,兴福电子,冠城新材,凯德石英,凯美特气,利德曼,华特气体,博威合金,博敏电子,和林微纳,和胜股份,国城矿业,多氟多,天地源,太极实业,太阳能,奥士康,威高血净,宗申动力,山东墨龙,川金诺,广安爱众,康强电子,新亚强,新金路,旭光电子,昊华科技,昊华能源,春光智能,春光科技,智谱,机器人,松霖科技,正和生态,水发燃气,永杉锂业,江丰电子,泰和新材,津投城开,海亮股份,海信家电,濮阳惠成,火星人,火炬电子,炬光科技,爱迪特,盛剑科技,祥鑫科技,福鞍股份,章源钨业,翔鹭钨业,耐科装备,联合精密,莱克电气,贵研铂业,鄂尔多斯,金牛化工,金钼股份,阿石创,隆华新材,隆华科技,雅克科技,顺发恒能</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>20260611今日段子汇总 1、江丰电子：公司拟收购凯德石英控制权，标的专注于石英仪器、石英管道、石英舟等石英玻璃制品的研发、生产和销售 2、川金诺：公司为国内领先的湿法磷化工企业，同时致力于磷酸铁和磷酸铁锂的生产和研发 3、云南锗业：1、公司作为磷化铟衬底龙头，产能为15万片/年（2—4英寸）；2、公司“空间太阳能电池用锗晶片建设项目”2025年末将形成年产125万片产能，最终达250万片，锗晶片主要用于空间卫星、空间站等深空设备的空间卫星电池，直接配套商业航天需求 4、天地源：立足西安的房地产开发商 5、雅克科技：1、公司子公司成都科美特专注于含氟类特种气体的研产销，主要产品为六氟化硫和四氟化碳，目前为合肥长鑫供应含氟类特种气体；2、公司向SK海力士、三星电子等提供逻辑芯片，海力士占全球HBM市场80%份额 6、红 宝 丽：公司主要从事环氧丙烷衍生品，一异丙醇胺可用于电子化学品之光刻胶清洗剂，也是近年来公司在国内市场重点拓展的应用领域之一 7、昊华科技：公司是国内氟化工龙头，所属昊华气体是国内特种气体行业内的技术领先企业，拥有国家重要的特种气体研究生产基地，主要产品有三氟化氮、四氟化碳、六氟化硫、六氟化钨、六氟丙烷、硒...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">天通股份</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>【中信通信】六问六答：为什么说谷歌Coherent Lite光模块可能是薄膜铌酸锂（TFLN）的重要落地场景？ &amp;;问：谷歌OCS系统中，Coherent Lite光模块是做什么的？ 答：OCS交换机在光信号传输过程中会导致光信号强度显著衰减(光交叉连接+光纤传输+连接器损耗)，传统光模块仅依赖光强直检，当光强衰减严重时，信号误码率会急剧上升。而Coherent Lite光模块采用相干检测技术，同时通过光的振幅、相位和偏振信息，即使光强衰减80%以上，仍能通过数字信号处理（DSP）进行复原。 问：为什么之前OCS不需要Coherent Lite，现在2.4T就需要？ 答：链路的总损耗=OCS损耗+光纤损耗+光模块损耗（尤其是环形器），速率的提高不会直接影响OCS的插损，但是会影响整个系统总体容忍的损耗（例如400G直检可以容忍10dB，1.6T直检只能容忍6~7dB），而其中MEMS OCS就要占据3~5dB，因此到2.4T系统已经无法设计，因此需要引入相干检测，来额外引入10dB的设计余量。 问：Coherent Lite（轻相干）中相比于传统相干模块简略了什么？ 答：主要光源和DSP进行了简化，光源上可调谐激光器变为了固...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">中矿资源,华友钴业,国城矿业,大中矿业,天齐锂业,永兴材料,盐湖股份,盛新锂能,藏格矿业,赣锋锂业,雅化集团</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>【东吴电新】碳酸锂周度更新（6.5-6.11）：本周继续去库，锂价超跌后回升 #价格：本周碳酸锂现货价格上涨、精矿价格稳定。SMM电池级16.65万元/吨，周环比+2%，锂辉石精矿（CIF中国）2458美元/吨，周环比-0.2%。期货主力合约 LC2609 价格从16.4万（2026/6/5）上涨至17.5万，涨幅+6.2%。 #库存：本周库存下降957吨至9.8万吨，较26年初去库1.2万吨，其中下游库存较上周环增194吨至4.7万吨，冶炼厂库存环减21吨至1.6万吨，贸易商库存环减1030吨至3.5万吨。仓单量5.5万手，周环比-1.8%。 #产量：本周产量增加85吨至2.6万吨，其中辉石提锂产量环增230吨至15445吨，盐湖产量环减315吨至4630吨，云母提锂产量环增90吨至3140吨。 #供给紧缺逻辑不变、价格呈回升趋势。本周枧下窝用地预审注销，枧下窝复产预期推迟。当前仓单增量主要来源于老货翻新、回收料、以及部分地区辉石料，实际用于生产或面临二次加工成本，有效可交割品仍偏紧。不考虑津巴、江西、澳洲影响，26年供给209万吨，新增40万吨；而需求210万吨，增量46万吨，26年将明显去库，且27年完全紧平衡，因此预...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">三祥新材,先惠技术,利通科技,华盛锂电,华自科技,天赐材料,尚太科技,当升科技,恩捷股份,星源材质,比亚迪,灵鸽科技,璞泰来,石大胜华</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>碳酸锂止跌，26H2动储需求持续环比提升，看好电动化产业链反攻！ #比亚迪：海外扩张顺利、国内闪充车型起量在即 公司股东大会展望2030年销量目标全球第一，我们看27年600e业绩，对应14倍，短期看7月国内闪充车型销量兑现增长后直接切换20x估值，40%空间 #锂电材料：# 比亚迪二代刀片电池的排产可以看到拐点，我们预估7月至少10%的环增，头部电池厂基本也在这个水平。需求高增的确定性极高。继续看好锂电材料环节的价格改善，持续涨价的隔膜和负极、龙头开始积极锁量的电解液 #推荐尚太科技（27年仅10倍）、恩捷股份、星源材质、璞泰来、天赐、石大胜华（中报很好）、华盛锂电 #固态电池：# 固态关注度冰点，市场对商业航天、eVTOL领域的大催化都0反应（至少放之前绝对算得上大催化），核心标的基本又跌回固态白送的位置，还是看好26Q3的加压PACK线、电解质环节扩产 #推荐先惠技术、华自科技、当升科技、利通科技、灵鸽科技 #三祥新材：铪价格进入逼空、受益存储和商业航天双催化 铪产能7月正式量产，下游涵盖先进存储（有望韩国大客户）、商业航天（有望穿透至北美大客户），铪已进入逼空阶段，前期嫌贵没买的也要开始补库了，后续全球铪价料涨不跌，...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">宁德时代,天华新能,维科技术,鼎胜新材,万顺新材,中科电气,尚太科技,滨海能源</div>
+        <div class="source-meta">2026-06-11 · meeting · ultramarinus</div>
+        <p>问题：锂矿和钠电板块看起来特性差异很大，一个偏传统周期，一个偏新兴成长，为什么您把它们放在一起重点推荐？各自的投资逻辑和看好的标的是什么？ 回答：将锂矿和钠电这两个板块放在一起做重点推荐，并非因为它们相似，恰恰是因为它们构成了“一体两面”的关系，共同受锂价这一个核心变量的驱动，却展现出周期与成长两种不同的投资属性，这为我们提供了丰富的投资组合维度。 首先看锂矿，它的逻辑直接、透明且偏周期。当前电池级碳酸锂价格处于16万出头的水平，这本身就是一个相对低位。再往前看，我们面对的是一年中最强劲的旺季，需求端无忧。而供给端，尽管市场一直存在各种担忧，但我们仔细剖析，会发现实质性的增量冲击非常有限。比如，大家担心的津巴布韦矿源到港，同时我们也要看到澳洲矿山因为火灾等意外事件的干扰，南美盐湖的出货量也常常低于预期。至于国内市场经常炒作的某大型锂矿的复产叙事，我们了解下来，其年内实际复产可能遥遥无期，近期甚至有企业回收建筑用地的消息传出。退一步讲，就算它开始复产，全年也就是12万吨的量，对市场的实际增量贡献很小，况且这部分量在年初的供需平衡表中本就已经被计算在内。在需求旺盛、供给无重大增量的背景下，我们看到一个关键的库存信号——此前持续增...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">万润新能,富临精工,龙蟠科技</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>2026年5月磷酸铁锂正极材料行业数据跟踪 基于则言咨询数据： 1、产量：2026年5月磷酸铁锂产量49.33万吨，同比+65.3%，环比+3.5% 2、产能：截至5月末，磷酸铁锂行业整体产能770.6万吨，同比+45.2%，环比+3.5% 3、开工率：5月磷酸铁锂正极材料行业整体产能利用率约76.8%，同比+9.3pcts，环比持平；头部裕能、万润、德方、富临、龙蟠、友山、协鑫等或满产、或有新产能继续爬坡，整体小增 4、价格：5月磷酸价格上涨近2000元/吨，碳酸锂均价亦有抬升，整体结算价格上涨较多 5、6月展望：预计需求满负荷为主，原料端磷酸铁缺货明显；受硫磺影响，磷酸、磷酸铁价格继续上涨概率较高，预计加工费易涨难跌 欢迎交流及联系我们索要最新磷酸铁锂行业月度跟踪数据库~ ------------------------------------------------------------</p>
+      </article>
+    </div>
+      </div>
+
+      <div class="grid two">
+        <div class="panel">
+          <h3>关键事件时间线</h3>
+          <p class="preline">- 2026-06-11：碳酸锂周度更新显示，SMM电池级碳酸锂16.65万元/吨，周环比上涨2%；LC2609从16.4万元涨至17.5万元，涨幅约6.2%。
+- 2026-06-11：库存下降957吨至9.8万吨，较2026年初去库1.2万吨，仓单量5.5万手、周环比下降1.8%。
+- 2026-06-11：锂电会议认为二季度碳酸锂均价高于一季度，中上游环节售价改善，叠加月度排产环比向上，有利于业绩改善。</p>
+        </div>
+        <div class="panel">
+          <h3>待验证假设</h3>
+          <p class="preline">- [待验证] 碳酸锂库存和仓单是否连续下降，形成价格反弹的库存基础。
+- [待验证] 江西或大型锂矿复产是否继续低于市场预期。
+- [待验证] 澳洲矿山、南美盐湖或非洲矿源是否出现新的供给扰动。
+- [待验证] 储能和动力电池排产是否在三季度旺季持续环比提升。</p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="topic">
+      <div class="topic-head">
+        <div>
+          <h2>储能</h2>
+          <div class="topic-sub">新能源/电力设备 / 电化学储能/BESS</div>
+        </div>
+        <div class="source-count">
+          <span>Exa 7</span>
+          <span>Chunks 7</span>
+        </div>
+      </div>
+
+      <div class="panel emphasis">
+        <h3>当前基石认知</h3>
+        <p>云端ultramarinus近期将储能从传统新能源配套进一步扩展到AI数据中心电力基础设施。AIDC场景中，BESS不只是备电，而是承担电网容量约束缓解、电能质量优化、削峰填谷、频率响应和UPS协同等功能；PCS可靠性、SST和构网型逆变器成为关键技术变量。传统储能方面，DESS订单在多区域恢复，头部BESS企业满产，碳酸锂价格上涨会影响储能电池成本但可通过电芯规格升级和系统设计优化部分对冲。当前核心判断是AIDC和电网可靠性要求可能打开储能新增长曲线；主要反证信号是AIDC电力方案转向燃机/内燃机而弱化BESS、碳酸锂涨价引发需求负反馈、海外大储招标放缓或PCS/SST可靠性验证不及预期。</p>
+      </div>
+
+      <div class="grid two">
+        <div class="panel">
+          <h3>核心变量</h3>
+          <div class="pills"><span class="pill blue">AIDC储能需求</span><span class="pill blue">PCS可靠性</span><span class="pill blue">SST渗透</span><span class="pill blue">储能系统订单</span><span class="pill blue">海外大储招标</span><span class="pill blue">DESS订单</span><span class="pill blue">碳酸锂成本占比</span><span class="pill blue">电芯价格</span><span class="pill blue">容量电价</span><span class="pill blue">电网辅助服务</span><span class="pill blue">NERC可靠性要求</span></div>
+        </div>
+        <div class="panel">
+          <h3>事件触发词</h3>
+          <div class="pills"><span class="pill amber">AIDC储能</span><span class="pill amber">数据中心电网警报</span><span class="pill amber">NERC三级警报</span><span class="pill amber">Rubin测试</span><span class="pill amber">1GWh订单</span><span class="pill amber">储能配套</span><span class="pill amber">满产</span><span class="pill amber">海外订单增长</span><span class="pill amber">碳酸锂涨价</span><span class="pill amber">需求负反馈</span><span class="pill amber">构网型逆变器</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>产品/主题关键词</h3>
+        <div class="pills"><span class="pill ">BESS</span><span class="pill ">ESS</span><span class="pill ">电化学储能</span><span class="pill ">大储</span><span class="pill ">工商业储能</span><span class="pill ">分布式储能</span><span class="pill ">PCS</span><span class="pill ">BMS</span><span class="pill ">EMS</span><span class="pill ">SST</span><span class="pill ">构网型逆变器</span><span class="pill ">储能电池</span><span class="pill ">LFP</span></div>
+      </div>
+
+      <div class="panel">
+        <h3>Exa 外部公开信息（高权重）</h3>
+        <div class="sources">
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.ess-news.com/2026/06/02/siemens-and-fluence-complete-nvidia-battery-framework-for-ai-data-centers/" target="_blank" rel="noreferrer">Siemens and Fluence complete NVIDIA battery framework for AI data centers - Energy Storage</a></div>
+        <div class="source-meta">2026-06-02T00:00:00.000Z · www.ess-news.com · Exa</div>
+        <p>Siemens and Fluence complete NVIDIA battery framework for AI data centers - Energy Storage # Siemens and Fluence complete NVIDIA battery framework for AI data centers New reference design for high energy density data centers developed ahead of expected ramping up of AI data center deployment. Design incorporates Fluence BESS, Siemens power skids and nVent liquid cooling technology. By Jun 02, 2026 A new reference design to support fast deployment of AI infrastructure with battery energy storage system (BESS) suppor...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.ess-news.com/2026/06/09/huawei-launches-grid-forming-pcs-for-utility-scale-energy-storage/" target="_blank" rel="noreferrer">Huawei launches grid-forming PCS for utility-scale energy storage - Energy Storage</a></div>
+        <div class="source-meta">2026-06-09T00:00:00.000Z · www.ess-news.com · Exa</div>
+        <p>Huawei launches grid-forming PCS for utility-scale energy storage - Energy Storage # Huawei launches grid-forming PCS for utility-scale energy storage Huawei has developed a new power conversion system (PCS) for battery energy storage projects that combines power conversion hardware, plant-level controls and AI-based energy management in a single platform. By Jun 09, 2026 - Products - Products &amp; Services Huawei Digital Power launched a new generation of smart string grid-forming PCS at SNEC 2026 in Shanghai, expand...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://now.solar/2026/06/11/canadian-solar-unveils-6-25-mwh-liquid-cooled-storage-system-pv-magazine-global/" target="_blank" rel="noreferrer">Canadian Solar unveils 6.25 MWh liquid-cooled storage system – pv magazine Global | Solar Now</a></div>
+        <div class="source-meta">2026-06-10T00:00:00.000Z · now.solar · Exa</div>
+        <p>Canadian Solar unveils 6.25 MWh liquid-cooled storage system – pv magazine Global | Solar Now ## Canadian Solar unveils 6.25 MWh liquid-cooled storage system – pv magazine Global Chinese-Canadian PV module manufacturer Canadian Solar has unveiled SolBank 4.0, a new utility-scale battery energy storage system, at SNEC 2026 in Shanghai.The company presented the product as a high-density, long-duration storage platform designed for large-scale energy storage projects and backup power applications for AI data centers....</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.pv-magazine.com/2026/06/09/huawei-unveils-grid-forming-pcs/" target="_blank" rel="noreferrer">Huawei unveils grid-forming PCS - pv magazine Global</a></div>
+        <div class="source-meta">2026-06-09T00:00:00.000Z · www.pv-magazine.com · Exa</div>
+        <p>Huawei unveils grid-forming PCS - pv magazine Global # Huawei unveils grid-forming PCS The new solution combines PCS hardware, plant-level controls and AI-based energy management. By 09 Jun 2026 Image: pv magazine Huawei Digital Power has launched a new generation of smart string grid-forming power conversion system (PCS) at SNEC 2026 in Shanghai, expanding its grid-forming technology portfolio across energy storage, PV and load-side applications. The company presented the solution during its FusionSolar strategy a...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://www.energy-storage.news/wartsila-on-why-ai-data-centres-need-bess-to-smooth-demand-and-avoid-destroying-the-grid/" target="_blank" rel="noreferrer">Wärtsilä on why AI data centres need BESS to smooth demand and avoid &#x27;destroying the grid&#x27; - Energy-Storage.News</a></div>
+        <div class="source-meta">2026-06-12T00:00:00.000Z · www.energy-storage.news · Exa</div>
+        <p>Wärtsilä on why AI data centres need BESS to smooth demand and avoid &#x27;destroying the grid&#x27; - Energy-Storage.News Premium # Wärtsilä on why AI data centres need BESS to smooth demand and avoid ‘destroying the grid’ June 12, 2026 US &amp; Canada, Americas Connected Technologies, Grid Scale, Off Grid Technology, Market Analysis LinkedIn Twitter Reddit Facebook Email The rapid growth of AI data centres is creating an unprecedented challenge for energy infrastructure, forcing developers to in turn, rethink how they approach...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://thedatacenterengineer.com/news/xos-launches-2-5-mwh-power-hub-bess-for-data-centers-needing-fast-power/" target="_blank" rel="noreferrer">Xos launches 2.5 MWh Power Hub BESS for data centers needing fast power - The Data Center Engineer</a></div>
+        <div class="source-meta">2026-06-08T00:00:00.000Z · thedatacenterengineer.com · Exa</div>
+        <p>Xos launches 2.5 MWh Power Hub BESS for data centers needing fast power - The Data Center Engineer # Xos launches 2.5 MWh Power Hub BESS for data centers needing fast power - June 8, 2026 - Posted by The Data Center Engineer - Filed under News Xos has launched the 2.5 MWh Power Hub, a behind-the-meter energy storage and hybrid power system aimed at data centers and other facilities that can’t wait on multi-year US grid interconnection timelines. The company pitches the containerized unit as a way to bring megawatt-...</p>
+      </article>
+    
+
+      <article class="source-card exa">
+        <div class="source-title"><a href="https://blockchain.news/news/nvidia-battery-storage-ai-factories" target="_blank" rel="noreferrer">NVIDIA Drives Battery Storage Adoption for AI Factories - Blockchain.News</a></div>
+        <div class="source-meta">2026-06-10T00:00:00.000Z · blockchain.news · Exa</div>
+        <p>NVIDIA Drives Battery Storage Adoption for AI Factories - Blockchain.News # NVIDIA Drives Battery Storage Adoption for AI Factories Alvin Lang Jun 10, 2026 15:37 NVIDIA highlights the role of battery energy storage systems in AI factories to stabilize power, reduce grid stress, and accelerate deployment. AI factories—the next-generation infrastructure powering artificial intelligence—are forcing a rethink of how data centers manage energy. NVIDIA’s latest blog, authored by Sean James, outlines why battery energy st...</p>
+      </article>
+    </div>
+      </div>
+
+      <div class="panel">
+        <h3>ultramarinus 云端 chunks（辅助验证）</h3>
+        <div class="sources">
+      <article class="source-card ultra">
+        <div class="source-title">宁德时代,天华新能,维科技术,鼎胜新材,万顺新材,中科电气,尚太科技,滨海能源</div>
+        <div class="source-meta">2026-06-11 · meeting · ultramarinus</div>
+        <p>问题：从现在这个时点向后看，整个锂电行业的景气度到底怎么样？特别是在即将到来的二季度，行业的业绩表现会如何，支撑这个判断的论据是什么？ 回答：当我们站在当前时点去审视锂电板块，一个核心的结论是，整个行业正处在一个景气度明确向上的阶段，而这个判断首先就落到了即将兑现的二季度业绩上。我们之所以非常笃定地看好二季度的业绩表现，主要来自于量、价和基数三个维度的交叉验证。 首先，从价格端来看，一个最直接的信号就是核心原材料碳酸锂的价格。数据显示，26年二季度的碳酸锂均价相较于26年一季度是更高的。这意味着，对于整个中上游环节，无论是磷酸铁锂、六氟磷酸锂这些中游材料公司，还是最上游的锂矿公司，他们的产品售价在二季度都处于一个相对更有利的位置。成本端如果没有同比例的剧烈变动，这将直接转化为利润表的改善。 其次，从量的角度看，高频的月度排产数据提供了最为扎实的证据。我们可以看到，在度过一季度的春节扰动因素之后，行业的月度排产数据呈现出了持续、环比的向上增长。这本身就是非常强劲的信号。一般来说，一季度因为有春节假期，排产会受到显著影响，这是一种日历效应。而今年的情况是，节后排产不仅恢复，而且动能很强，这直接指向了下游需求的旺盛。所以，从量的角...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">万泽股份,天润工业,应流股份,杰瑞股份,潍柴动力,潍柴重机,联德股份,豪迈科技</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>浙商机械 【AIDC设备】AI需求远未结束，重视发电板块回调机会！ 事件：今日AIDC发电设备板块大幅回调，或系大摩关于西门子的报告引发市场担忧。我们认为市场存在过度解读。 报告核心内容：1）随着燃气轮机、燃气内燃机SOFC等方案扩产，全球AIDC主电设备的潜在供给能力由此前预计的116GW上修至135GW，其中燃气轮机约97GW，其余来自内燃机和燃料电池等方案。2）预计2026年全球燃气轮机订单预计117GW，2027年订单回落，2030年行业供需关系由紧缺转向平衡。3）西门子2025-2029年营收利润确定性大，公司2028年EV/EBITDA为12.5倍，相较同业折价明显，悲观预期已充分消化，维持对西门子的overweight评级。 [咖啡]我们认为其观点存在以下问题 #1、报告对AIDC发电设备的需求模型偏静态，我们认为AI需求处于快速演进阶段，未来存在持续上修可能。 报告认为2026年后燃机订单逐步见顶，这一判断隐含AI资本开支和数据中心新增需求趋缓的假设。但AI实际刚刚开始，全球CAPEX仍在持续上修，AIDC发电设备仍然全线紧缺。 #2、扩产规划≠有效产能。# 报告将各厂商扩产规划统一纳入2030年供给模型，但...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">杰瑞股份</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>杰瑞股份： 1、大幅上修燃机订单26年指引（原8e美金，现已拿10e美金，实际指引大幅上修） 2、新客户燃机成撬单价上涨10%至130-140万美元/MW，且有储能配套。该订单体量略小，客户为台系客户，购买燃机+储能做Rubin测试。 3、公司自己主导的AIDC一体化业务，今年落地的可能性较大。 4、27年，电力业务收入贡献争取成为第一大板块，利润贡献确定成为第一大板块。 5、公司2030年内部远期目标置信度提升。且无需考虑SMR，仅靠燃机+SST+储能，便可达成。 观点不再重复。5月三大高管刚刚发布增持，核心票难见的倒车机会。 ------------------------------------------------------------</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">Carbon Direct,NERC,FERC,PJM,Dominion,EPRI,Form Energy</div>
+        <div class="source-meta">2026-06-11 · podcast · ultramarinus</div>
+        <p>问题：如果监管和工程设计做对了，数据中心能否从电网风险源变成电网资产？ 回答：答案是可以，但前提是设计目标必须从“只保护自身设备”扩展为“同时支持电网稳定”。大型计算负荷本质上坐在大量电力电子设备之后，如果控制得当，它们不仅不是电网负担，反而有潜力成为快速、可控、规模巨大的灵活资源。一个GW级数据中心如果可以按规则调整负荷、平滑重连、提供频率响应，甚至协调站内电池和备用电源，那么它就类似一个大型需求响应资源，甚至接近虚拟电厂的组成单元。 数据中心天然具备几个成为电网资产的条件。它有现场电池和UPS，有时还有现场发电；它有可控负荷，至少部分计算任务可以做计划性调度；它还有快速响应的电力电子接口。如果把这些能力整合起来，就可能提供频率调节、负荷转移、局部电压支撑或其他辅助服务。受访者Doug把这种组合看作类似VPP的配方：现场发电、备用电池、可控计算负荷和快速电力电子设备结合在一起，本来就具备成为优质电网资产的潜力。 但要实现这一点，需要改变行业长期形成的设计哲学。现在数据中心的保护逻辑极其保守，任何微小扰动都可能触发断开，因为它们主要服务于昂贵设备和云服务可靠性。未来如果标准明确、设备验证充分、风险边界清楚，数据中心就可以在不...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">三环集团,中富电路,中芯国际,华峰测控,博迁新材,国瓷材料,圣邦股份,思瑞浦,扬杰科技,新洁能,杰华特,纳芯微,芯朋微,顺络电子</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>【天风电子】重点推荐#AI电源系统性机会：800V架构驱动功率+模拟+被动元件全面通胀，单瓦价值量翻倍 核心观点：AI电源器件已从&quot;周期底部&quot;迈入&quot;结构性景气上行&quot;。800V高压架构+单卡3kW/机柜1MW功率跃升，驱动功率器件（SiC/GaN）、模拟芯片（Drmos）、被动元件（MLCC/钽电容/电感等）三大品类量价齐升，单瓦价格有望翻倍以上，TAM有望实现4~5倍的增长 功率模拟器件：SiC/GaN用量非线性增长，高压化重塑价值分布，功率密度提升Drmos同步扩容 -- 传统架构功率器件仅0.62元/W，800V架构下全链路合计有望达到1.2-1.55元/W，翻倍以上，核心变化源自于高压化推动SiC从0到1（SST/PSU），高频化推动GaN渗透率提升（IBC/VRM）； --模拟控制和驱动器件扩容加速，单台AI服务器DrMOS用量从数十颗增至数百颗，单机价值量从数百美元升至数千美元，未来垂直供电（VPD）趋势下，DrMOS向PCB背面/芯片正下方集成，Z轴供电方案（MPS等）对DrMOS性能要求更高，800V下耐压等级、开关频率、精度要求全面升级，价值通胀确定； 被动元件：MLCC/钽电容/电感/薄膜电容/超容全面受益...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">中一科技,嘉元科技,宝鼎科技,德福科技,海亮股份,诺德股份,铜冠铜箔</div>
+        <div class="source-meta">2026-06-11 · short · ultramarinus</div>
+        <p>【东吴电新】铜箔深度：AI驱动高端电子铜箔量价齐升，锂电供需反转盈利拐点已现 #AI铜箔：GPU迭代驱动量价齐升，海外紧缺国产化加速。AI服务器从H100向GB200、Rubin升级，铜箔代际从RTF→HVLP1/2→HVLP3/4刚性迭代，PCB层数从20层升至40层+，单台高端铜箔用量从GB200的12kg增至GB300的30kg，Rubin若考虑LPU或提升至100kg。我们测算2026年全球AI服务器高端铜箔需求2.4万吨，同比+260%，27年翻番至5万吨，30年达11万吨+。当前三井金属、卢森堡铜箔、中国台湾金居三家占全球高端有效供给80-90%，27年缺口扩大，国内德福、铜冠等加速送样，26年有望批量出货。高端铜箔扩产核心瓶颈为日本三船表面处理机，产能已被德福预定至28年，扩产有限，加工费有望持续上涨，当前HVLP3/4单吨利润5-10万，载体铜箔盈利更高。 #锂电铜箔：供需反转加工费触底回升，盈利逐季改善。储能爆发+海外放量+单车带电量上行驱动需求高增，我们预计2026年全球锂电铜箔需求163万吨，同比+35%，27年197万吨，增长20%+。供给端，加工费下行4年厂商扩产意愿低，26年全球有效产能175万吨...</p>
+      </article>
+    
+
+      <article class="source-card ultra">
+        <div class="source-title">Carbon Direct,NERC,FERC,PJM,Dominion,EPRI,Form Energy</div>
+        <div class="source-meta">2026-06-11 · podcast · ultramarinus</div>
+        <p>问题：数据中心可靠性问题与逆变器型资源、储能和去碳化之间是什么关系？ 回答：这次数据中心问题与逆变器型资源问题是相互映照的。NERC此前对逆变器型资源发布三级警报，主要是因为太阳能、风电和电池等资源不像燃气、煤电、核电那样通过大型旋转机械同步接入电网。传统同步发电机具有物理惯性，转动质量可以在频率变化时为系统争取几秒钟响应时间。逆变器型资源默认不提供这种惯性，除非通过控制策略提供所谓“合成惯性”或“构网能力”。大型计算负荷同样通过电力电子设备接入，也缺少传统旋转机械负荷的惯性特征。因此，供给侧和需求侧都在从机械时代转向电力电子时代。 这并不意味着可再生能源和电池一定是问题，恰恰相反，长期看它们也可能是解法。构网型逆变器可以被编程为支持频率、电压和系统稳定性，提供类似惯性的响应。随着越来越多逆变器型资源接入电网，与其依赖更多旋转机械，不如让逆变器本身具备更强电网支撑功能。德国50.2Hz光伏问题的历史经验也说明，电力电子设备的风险往往可以通过软件和标准修正。数据中心侧的UPS逻辑也类似，关键是让设备动作不再同步、不过度敏感，并与电网运行需求协调。 去碳化角度的挑战在于，很多超大规模数据中心现在把燃气看作可靠性解决方案。主持人提...</p>
+      </article>
+    </div>
+      </div>
+
+      <div class="grid two">
+        <div class="panel">
+          <h3>关键事件时间线</h3>
+          <p class="preline">- 2026-06-08：云端材料认为AI数据中心已成为储能增长的核心驱动力，美国AIDC储能需求2026年可能翻倍至10GWh，2030年达到70-80GWh。
+- 2026-06-08：材料提到SST方案正在被AIDC采用，未来可能取代传统UPS；远景能源预计2027年一季度出货约1GWh参考架构储能系统。
+- 2026-06-08：DESS材料显示2Q26订单环比增长60%-70%，2H26预计持续环比向好，多个区域共同驱动需求复苏。
+- 2026-06-10：碳酸锂会议材料显示，碳酸锂成本约占储能电池价格28%-29%，高位时曾达约32%，部分地区储能需求对锂价敏感。</p>
+        </div>
+        <div class="panel">
+          <h3>待验证假设</h3>
+          <p class="preline">- [待验证] AIDC储能需求是否能从备电/UPS扩展到电网支撑和削峰填谷，形成独立增量。
+- [待验证] PCS可用性、SST和构网型逆变器是否成为AIDC储能招标的核心门槛。
+- [待验证] DESS订单增长是否能跨区域持续，而不是低基数反弹。
+- [待验证] 碳酸锂上涨是否会在内蒙等敏感地区造成储能项目延期或取消。</p>
+        </div>
+      </div>
+    </section>
+    
+  </div>
+</body>
+</html>

@@ -18,6 +18,10 @@ DRY_RUN_CANDIDATES = ROOT / "outputs" / "dry_run" / "llm_candidates_with_content
 CANDIDATES = COMBINED_CANDIDATES if COMBINED_CANDIDATES.exists() else DRY_RUN_CANDIDATES
 OUT_DIR = ROOT / "outputs" / "llm_rank"
 DEFAULT_MODEL = os.environ.get("DER_LLM_MODEL", "gpt-4.1-mini")
+MEMORY_DIR = Path(
+    os.environ.get("DER_MEMORY_DIR")
+    or r"D:\obsidian\researchbase\Ob-researchbase\09_watchlist"
+)
 
 
 SYSTEM_PROMPT = """你是面向二级市场投研的 Daily Edge Radar 精排器。
@@ -31,7 +35,12 @@ SYSTEM_PROMPT = """你是面向二级市场投研的 Daily Edge Radar 精排器�
 5. 如果原文没有直接提及公司，但通过产品/客户/竞品/产业变量传导，也可以给 P1；但必须说明传导链条，否则 FILTER。
 6. 不要被“强烈推荐”“目标市值”等情绪性语言影响，优先看事实、数据、订单、价格、政策、产能和客户变化。
 
-只返回一个 JSON 对象，不要返回 Markdown。"""
+只返回一个 JSON 对象，不要返回 Markdown。
+
+记忆上下文说明：
+- baseline_view 来自动态更新的记忆卡片，比 watchlist 静态字段更能反映当前认知。
+- memory_recent_events 是最近几条关键事件，用于帮助你判断"边际变化"。
+- 请优先以 memory_recent_events 和 baseline_view 为锚点，判断新信息是否构成真正的边际变化，而不是孤立地看待每条信息。"""
 
 
 JSON_INSTRUCTIONS = {
@@ -84,6 +93,32 @@ def read_candidates(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
+def read_memory_context(name: str) -> dict[str, str]:
+    path = MEMORY_DIR / f"{name}.md"
+    if not path.exists():
+        return {"baseline": "", "recent_events": ""}
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    baseline_match = re.search(
+        r"##\s*当前基石认知[（(].*?[）)]?\s*\n(.*?)(?=\n##|\Z)",
+        text,
+        re.DOTALL,
+    )
+    baseline = baseline_match.group(1).strip() if baseline_match else ""
+    events = []
+    in_timeline = False
+    for line in text.splitlines():
+        if "关键事件时间线" in line:
+            in_timeline = True
+            continue
+        if in_timeline and line.startswith("##"):
+            break
+        if in_timeline and line.strip().startswith("-"):
+            events.append(line.strip())
+            if len(events) >= 3:
+                break
+    return {"baseline": baseline, "recent_events": "\n".join(events)}
+
+
 def trim_content(text: str, limit: int = 1800) -> str:
     text = re.sub(r"\s+", " ", text).strip()
     if len(text) <= limit:
@@ -92,6 +127,8 @@ def trim_content(text: str, limit: int = 1800) -> str:
 
 
 def build_user_payload(candidate: dict[str, str], watch: dict[str, Any]) -> dict[str, Any]:
+    memory = read_memory_context(candidate.get("watch_name", ""))
+    baseline = memory["baseline"] or (watch.get("基石认知") or "")
     return {
         "task": "判断候选信息是否构成该 watch item 的 P0/P1 边际变化",
         "json_schema": JSON_INSTRUCTIONS,
@@ -106,7 +143,8 @@ def build_user_payload(candidate: dict[str, str], watch: dict[str, Any]) -> dict
             "customer_keywords": watch.get("客户关键词") or "",
             "competitors": watch.get("竞争对手") or "",
             "semantic_focus": watch.get("语义关注点") or "",
-            "baseline_view": watch.get("基石认知") or "",
+            "baseline_view": baseline,
+            "memory_recent_events": memory["recent_events"],
         },
         "recall_signal": {
             "source_type": candidate.get("source_type", ""),
